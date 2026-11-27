@@ -266,7 +266,7 @@ button:active,.di:active,.ci:active{transform:scale(.985)}
 .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px}
 .gt{border-radius:14px;padding:10px 6px 8px;text-align:center;cursor:pointer;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--rc) 26%,#1a2433),#121a24 80%);border:1px solid color-mix(in srgb,var(--rc) 22%,transparent);transition:transform .15s,box-shadow .15s}
 .gt:active{transform:scale(.96)}.gt.sel{outline:2px solid var(--acc);box-shadow:0 0 0 1px var(--acc)}
-.gt .ga{width:78px;height:78px;margin:0 auto 4px}.gt b{display:block;font-size:13px}.gt small{font-size:11.5px;color:#a0b0c0;display:block}
+.gt .ga{width:78px;height:78px;margin:0 auto 4px;position:relative;overflow:hidden}.gt b{display:block;font-size:13px}.gt small{font-size:11.5px;color:#a0b0c0;display:block}
 .gift-preview{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--rc) 42%,transparent);border-radius:16px;background:radial-gradient(ellipse at 28% 50%,color-mix(in srgb,var(--rc) 24%,#172333),#101822 76%);min-height:132px;overflow:hidden}
 .gift-preview-art{width:140px;height:140px;flex:0 0 140px;filter:drop-shadow(0 8px 13px rgba(0,0,0,.35))}
 .gift-preview-art canvas{width:100%;height:100%;display:block}
@@ -2100,7 +2100,7 @@ const Renderer = {
     if (figurineCache || figurineCacheFailed) return figurineCache;
     try {
       ensureTextures();
-      const size = 1024; // enough detail, much cheaper than 2048 every frame
+      const size = 720; // sharper in shop without full 1024 cost
       const c = document.createElement('canvas');
       c.width = size;
       c.height = size;
@@ -2271,7 +2271,7 @@ const Renderer = {
         ctx.restore();
       }
       // small debris dots
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 6; i++) {
         const a = i / 10 * Math.PI * 2 + t;
         const r = 20 + breakT * 70;
         ctx.save();
@@ -2318,7 +2318,7 @@ const Renderer = {
     // sparkles on launch
     if (flyT > 0.05 && flyT < 0.9) {
       const sp = (flyT - 0.05) / 0.85;
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 8; i++) {
         const a = (i / 14) * Math.PI * 2 + t * 1.4;
         const r = 30 + sp * 100;
         const x = Math.cos(a) * r;
@@ -3884,6 +3884,9 @@ const saccade = {
 
 
   let assetsReady = false;
+  let frameCache = null; // { frames: HTMLCanvasElement[], cycle: number }
+  let baking = false;
+
   function ensureAssets() {
     if (assetsReady || !ctx) return;
     try {
@@ -3895,100 +3898,62 @@ const saccade = {
     }
   }
 
-  /**
-   * Draw one frame into Nex gift space (origin at center, ~512 unit frame).
-   * Uses original character drawing with synthetic scale and time.
-   */
-  function drawIndiePortraitGift(targetCtx, t) {
-    ensureAssets();
-    if (!targetCtx) return;
-
-    const dt = 1 / 60;
-    // Match original framing: character scale relative to frame
-    const charScale = 420;
+  /** Paint one logical frame into an offscreen canvas (character only, no topo bg). */
+  function paintCharacterFrame(targetCtx, t, size) {
+    const dt = 1 / 20;
+    const charScale = size * 0.82;
     const breath = Math.sin(t * 1.45);
     const headBob = Math.sin(t * 1.45 - 0.45) * 0.0085;
     const headTilt = Math.sin(t * 0.72) * 0.015 - 0.024;
     const windGust = -0.82 - 0.44 * Math.sin(t * 0.88) - 0.26 * Math.sin(t * 2.08 + 1.1);
     const emberPulse = Math.pow(0.5 + 0.5 * Math.sin(t * 1.55 + Math.sin(t * 0.52) * 1.75), 2.3);
-
-    // blink
     let blinkState = 0;
     const blinkCycle = (t * 0.28) % 5.5;
     if (blinkCycle > 5.0) {
       const p = (blinkCycle - 5.0) / 0.5;
-      blinkState = p < 0.5 ? Math.sin(p * 2 * Math.PI * 0.5) : Math.cos((p - 0.5) * 2 * Math.PI * 0.5);
+      blinkState = p < 0.5 ? Math.sin(p * Math.PI) : Math.cos((p - 0.5) * Math.PI);
     }
-
     const eyeOffsetX = Math.sin(t * 0.6) * 0.04;
     const eyeOffsetY = Math.cos(t * 0.5) * 0.03;
-    const px = Math.sin(t * 0.46) * 0.15;
-    const py = Math.cos(t * 0.34) * 0.1;
+    const px = Math.sin(t * 0.46) * 0.12;
+    const py = Math.cos(t * 0.34) * 0.08;
 
     targetCtx.save();
-    // slight vertical adjust so head sits in gift card
-    targetCtx.translate(0, 30);
-
-    // Soft dark backdrop disk (gift-friendly, not full topo field)
-    targetCtx.save();
-    const bg = targetCtx.createRadialGradient(0, 0, 40, 0, 20, 240);
-    bg.addColorStop(0, 'rgba(20,22,28,0.0)');
-    bg.addColorStop(0.6, 'rgba(12,14,18,0.35)');
-    bg.addColorStop(1, 'rgba(5,5,7,0.0)');
-    targetCtx.fillStyle = bg;
-    targetCtx.beginPath();
-    targetCtx.arc(0, 10, 240, 0, Math.PI * 2);
-    targetCtx.fill();
-    targetCtx.restore();
-
+    targetCtx.translate(size / 2, size / 2 + size * 0.04);
     try {
-      // Back hair
+      // Back hair — subsample locks for speed
       targetCtx.save();
-      targetCtx.translate(px * 8, py * 8 + headBob * charScale);
+      targetCtx.translate(px * 6, py * 6 + headBob * charScale);
       targetCtx.rotate(headTilt);
       if (typeof BACK_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < BACK_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < BACK_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, BACK_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
       targetCtx.restore();
 
-      // Hoodie
       targetCtx.save();
-      targetCtx.translate(px * 12, py * 12);
+      targetCtx.translate(px * 10, py * 10);
       drawHoodie(targetCtx, charScale, breath);
       targetCtx.restore();
 
-      // Neck
       targetCtx.save();
-      targetCtx.translate(px * 16, py * 16 + headBob * 0.5 * charScale);
+      targetCtx.translate(px * 12, py * 12 + headBob * 0.5 * charScale);
       drawNeck(targetCtx, charScale);
       targetCtx.restore();
 
-      // Drawstrings
-      targetCtx.save();
-      targetCtx.translate(px * 18, py * 18);
-      const collarBreathY = -breath * 0.011;
-      if (typeof leftString !== 'undefined' && leftString.update) {
-        leftString.update(-0.042, 0.355 + collarBreathY, windGust, t, dt);
-        rightString.update(0.068, 0.352 + collarBreathY, windGust, t, dt);
-        leftString.draw(targetCtx, charScale);
-        rightString.draw(targetCtx, charScale);
-      }
-      targetCtx.restore();
+      // Skip Verlet drawstrings in gift mode (expensive, barely visible at small size)
 
-      // Head / face / cigarette / hair
       targetCtx.save();
-      targetCtx.translate(px * 24, py * 24 + headBob * charScale);
+      targetCtx.translate(px * 18, py * 18 + headBob * charScale);
       targetCtx.rotate(headTilt);
-
       drawFaceAndFeatures(targetCtx, charScale, blinkState, emberPulse, eyeOffsetX, eyeOffsetY);
       const cigTipLocal = drawCigarette(targetCtx, charScale, emberPulse);
 
       targetCtx.save();
-      targetCtx.translate(px * 4, py * 4);
+      targetCtx.translate(px * 3, py * 3);
       if (typeof SIDE_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < SIDE_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < SIDE_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, SIDE_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
@@ -4000,26 +3965,75 @@ const saccade = {
       drawHeadband(targetCtx, charScale);
       drawHairCrownCore(targetCtx, charScale);
       if (typeof CROWN_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < CROWN_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < CROWN_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, CROWN_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
       targetCtx.restore();
 
-      // Smoke from cigarette tip
-      const cosT = Math.cos(headTilt);
-      const sinT = Math.sin(headTilt);
-      const tipWorldX = cigTipLocal.x * cosT - cigTipLocal.y * sinT;
-      const tipWorldY = cigTipLocal.x * sinT + cigTipLocal.y * cosT + headBob;
-      if (typeof updateAndDrawSmoke === 'function') {
-        updateAndDrawSmoke(targetCtx, dt, t, tipWorldX, tipWorldY, charScale, windGust, emberPulse);
+      // Lightweight smoke (no particle system update every sub-frame during bake)
+      const cosT = Math.cos(headTilt), sinT = Math.sin(headTilt);
+      const tipX = (cigTipLocal.x * cosT - cigTipLocal.y * sinT) * charScale;
+      const tipY = (cigTipLocal.x * sinT + cigTipLocal.y * cosT + headBob) * charScale;
+      for (let i = 0; i < 4; i++) {
+        const p = (t * 0.2 + i * 0.2) % 1;
+        const x = tipX + Math.sin(t * 0.8 + i) * (8 + p * 20);
+        const y = tipY - p * 70;
+        targetCtx.save();
+        targetCtx.globalAlpha = (1 - p) * 0.22;
+        targetCtx.beginPath();
+        targetCtx.ellipse(x, y, 6 + p * 16, 5 + p * 12, 0, 0, Math.PI * 2);
+        targetCtx.fillStyle = 'rgba(190,195,205,0.7)';
+        targetCtx.fill();
+        targetCtx.restore();
       }
       targetCtx.restore();
     } catch (e) {
-      console.warn('[indie_portrait] draw', e);
+      console.warn('[indie_portrait] frame', e);
     }
-
     targetCtx.restore();
+  }
+
+  function ensureFrameCache() {
+    if (frameCache || baking) return frameCache;
+    baking = true;
+    try {
+      ensureAssets();
+      const N = 16; // 16 prebaked frames — smooth enough, cheap to play back
+      const size = 480;
+      const cycle = 4.0;
+      const frames = [];
+      for (let i = 0; i < N; i++) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const cctx = c.getContext('2d', { alpha: true });
+        paintCharacterFrame(cctx, (i / N) * cycle, size);
+        frames.push(c);
+      }
+      frameCache = { frames, cycle, size };
+    } catch (e) {
+      console.warn('[indie_portrait] bake', e);
+    }
+    baking = false;
+    return frameCache;
+  }
+
+  /**
+   * Gift draw: play prebaked frames (one heavy bake, then just drawImage).
+   */
+  function drawIndiePortraitGift(targetCtx, t) {
+    const cache = ensureFrameCache();
+    if (cache && cache.frames.length) {
+      const idx = Math.floor(((t % cache.cycle) / cache.cycle) * cache.frames.length) % cache.frames.length;
+      const img = cache.frames[idx];
+      const s = 360; // display size in gift coords
+      targetCtx.drawImage(img, -s / 2, -s / 2 - 10, s, s);
+      return;
+    }
+    // Fallback live (slow path)
+    ensureAssets();
+    paintCharacterFrame(targetCtx, t, 360);
   }
 
   global.NexGiftIndiePortrait = {
@@ -4962,6 +4976,9 @@ const RARITY = {
  * @param {{pixelRatio?:number, reducedMotion?:boolean, onError?:(error:Error)=>void}} options
  * @returns {() => void} cleanup function
  */
+// Heavy gifts get slightly lower FPS but still sharp enough
+const HEAVY_GIFTS = new Set(['nexx_figurine', 'indie_portrait', 'cigar', 'cursed_vhs', 'broken_crown', 'shattered_mirror']);
+
 function mountNexGift(canvas, giftId, options = {}) {
   if (!(canvas instanceof HTMLCanvasElement)) throw new TypeError('mountNexGift expects an HTMLCanvasElement');
   const drawObject = DRAW[giftId];
@@ -4970,9 +4987,15 @@ function mountNexGift(canvas, giftId, options = {}) {
   const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
   if (!ctx) throw new Error('Canvas 2D context is unavailable');
 
-  let raf = 0, stopped = false, start = 0, width = 0, height = 0;
-  const maxRatio = options.pixelRatio || 2.5;
+  let raf = 0, stopped = false, start = 0, width = 0, height = 0, visible = true, lastPaint = 0;
+  const heavy = HEAVY_GIFTS.has(giftId);
+  const small = options.small === true;
+  // Balance: sharp enough, not melting the phone
+  const maxRatio = options.pixelRatio != null ? options.pixelRatio : (small ? 1.5 : heavy ? 1.75 : 2);
+  const targetFps = options.fps != null ? options.fps : (small ? 12 : heavy ? 24 : 30);
+  const frameInterval = 1000 / targetFps;
   const reduce = options.reducedMotion ?? (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const sparkleCount = small ? 2 : (heavy ? 4 : (giftId === 'broken_crown' || giftId === 'cursed_vhs' ? 7 : 5));
   const originalStyle = { display: canvas.style.display, width: canvas.style.width, height: canvas.style.height };
   canvas.style.display = canvas.style.display || 'block';
   canvas.style.width = canvas.style.width || '100%';
@@ -4980,16 +5003,24 @@ function mountNexGift(canvas, giftId, options = {}) {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    const cssW = Math.max(1, rect.width || 256);
-    const cssH = Math.max(1, rect.height || cssW);
+    // Prefer parent .ga size if canvas not laid out yet (shop sheet animation)
+    let cssW = rect.width, cssH = rect.height;
+    if (cssW < 2 || cssH < 2) {
+      const parent = canvas.parentElement;
+      if (parent) {
+        const pr = parent.getBoundingClientRect();
+        if (pr.width >= 2) { cssW = pr.width; cssH = pr.height || pr.width; }
+      }
+    }
+    if (cssW < 2) cssW = small ? 78 : 128;
+    if (cssH < 2) cssH = cssW;
     const ratio = Math.min(maxRatio, Math.max(1, window.devicePixelRatio || 1));
-    const pw = Math.round(cssW * ratio), ph = Math.round(cssH * ratio);
+    const pw = Math.max(1, Math.round(cssW * ratio)), ph = Math.max(1, Math.round(cssH * ratio));
     if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
     width = cssW; height = cssH;
   }
 
-  function frame(now) {
-    if (stopped) return;
+  function paint(now) {
     if (!start) start = now;
     const t = reduce ? 1.1 : (now - start) / 1000;
     const dpr = canvas.width / Math.max(1, width);
@@ -4999,35 +5030,74 @@ function mountNexGift(canvas, giftId, options = {}) {
     ctx.save();
     ctx.translate(width / 2, height / 2);
     ctx.scale(scale, scale);
-    // soft ambient illumination behind the object
+    // Always draw subtle aura — empty thumbs looked "blank" without it
     drawAura(ctx, t, rarity.aura);
-    drawFloor(ctx, rarity.aura);
-    // slight hovering and breathing; object stays optically centered
+    if (!small) drawFloor(ctx, rarity.aura);
     ctx.save();
-    ctx.translate(0, 1.7 * wave(t, .9));
-    drawObject(ctx, t);
+    ctx.translate(0, small ? 0 : 1.7 * wave(t, .9));
+    try { drawObject(ctx, t); } catch (err) { console.warn('[Nex gift draw]', giftId, err); }
     ctx.restore();
-    drawSparkles(ctx, t, giftId === 'broken_crown' || giftId === 'cursed_vhs' ? 9 : 6, rarity.sparkle);
+    if (sparkleCount > 0) drawSparkles(ctx, t, sparkleCount, rarity.sparkle);
     ctx.restore();
-    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    if (stopped) return;
+    if (document.hidden || !visible) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    if (reduce) {
+      paint(now);
+      return;
+    }
+    if (now - lastPaint >= frameInterval) {
+      lastPaint = now;
+      paint(now);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function forcePaint() {
+    resize();
+    lastPaint = 0;
+    paint(performance.now());
   }
 
   resize();
-  let observer;
+  let ro, io;
   if (typeof ResizeObserver !== 'undefined') {
-    observer = new ResizeObserver(() => { resize(); if (reduce) frame(performance.now()); });
-    observer.observe(canvas);
-  } else {
-    window.addEventListener('resize', () => { resize(); if (reduce) frame(performance.now()); }, { passive: true });
+    ro = new ResizeObserver(() => { forcePaint(); });
+    ro.observe(canvas);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
   }
-  frame(performance.now());
+  if (typeof IntersectionObserver !== 'undefined') {
+    io = new IntersectionObserver((entries) => {
+      const was = visible;
+      visible = entries.some(e => e.isIntersecting);
+      if (visible && !was) forcePaint();
+    }, { threshold: 0, rootMargin: '40px' });
+    io.observe(canvas);
+  }
+  const onVis = () => { if (!document.hidden && visible && !stopped) forcePaint(); };
+  document.addEventListener('visibilitychange', onVis);
+  // Two rAFs: wait until sheet layout finishes, then paint (fixes empty shop grid)
+  raf = requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (stopped) return;
+      forcePaint();
+      raf = requestAnimationFrame(frame);
+    });
+  });
 
   return function unmountNexGift() {
     stopped = true;
     if (raf) cancelAnimationFrame(raf);
-    if (observer) observer.disconnect();
-    else window.removeEventListener('resize', resize);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    raf = 0;
+    if (ro) ro.disconnect();
+    if (io) io.disconnect();
+    document.removeEventListener('visibilitychange', onVis);
+    try { ctx.clearRect(0, 0, canvas.width, canvas.height); } catch (_) {}
     canvas.style.display = originalStyle.display;
     canvas.style.width = originalStyle.width;
     canvas.style.height = originalStyle.height;
@@ -5038,8 +5108,11 @@ function mountNexGift(canvas, giftId, options = {}) {
 function mountNexGiftGallery(root = document) {
   const cleanups = [];
   for (const canvas of root.querySelectorAll('canvas[data-nex-gift]')) {
-    try { cleanups.push(mountNexGift(canvas, canvas.dataset.nexGift)); }
-    catch (error) { console.error('[Nex gifts]', error); }
+    try {
+      const rect = canvas.getBoundingClientRect();
+      const small = !rect.width || rect.width < 110;
+      cleanups.push(mountNexGift(canvas, canvas.dataset.nexGift, { small, fps: small ? 12 : undefined }));
+    } catch (error) { console.error('[Nex gifts]', error); }
   }
   return () => cleanups.forEach(stop => stop());
 }
@@ -5192,37 +5265,176 @@ heart:()=>`<svg viewBox="0 0 100 100"><defs>
 ${mh(20,0)}${mh(80,1)}${mh(50,1.8)}${sp(88,18,.7,.4)}
 </svg>`
 };
-const CANVAS_GIFT_IDS = new Set((window.NexGiftCanvas?.NEX_GIFTS || []).map(g => g.id));
-const art = k => {
-  if (CANVAS_GIFT_IDS.has(k)) return '<canvas class="nex-canvas-gift" data-nex-gift="' + k + '" aria-label="' + esc(GIFTS[k]?.n || k) + '" role="img" style="width:100%;height:100%;display:block"></canvas>';
-  if (!ART[k]) return '';
-  return ART[k]().replace(
-    '<svg viewBox="0 0 100 100">',
-    '<svg viewBox="0 0 100 100"><ellipse class="a-sh" cx="50" cy="97" rx="24" ry="3.5" fill="#000"/>'
-  );
+// Hardcoded — do not depend on script init order for NexGiftCanvas.NEX_GIFTS
+const CANVAS_GIFT_IDS = new Set([
+  'heart','bear','golden_ruler','clown_hat','cigar','cursed_vhs','broken_crown',
+  'reverse_hourglass','forbidden_cone','shattered_mirror','flip_phone',
+  'nexx_figurine','indie_portrait'
+]);
+
+const _giftThumbCache = Object.create(null);
+let _thumbBakeQueue = Promise.resolve();
+
+/** One-shot static render of a gift into a data-URL (for shop grid). */
+function bakeGiftThumb(giftId) {
+  if (_giftThumbCache[giftId]) return Promise.resolve(_giftThumbCache[giftId]);
+  if (!window.NexGiftCanvas || !window.NexGiftCanvas.mountNexGift) {
+    return Promise.resolve('');
+  }
+  return new Promise(resolve => {
+    try {
+      const size = 156;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      c.style.cssText = 'position:fixed;left:-9999px;top:0;width:' + size + 'px;height:' + size + 'px;pointer-events:none;opacity:0';
+      document.body.appendChild(c);
+      let stop = null;
+      try {
+        stop = window.NexGiftCanvas.mountNexGift(c, giftId, {
+          small: true,
+          fps: 1,
+          pixelRatio: 1,
+          reducedMotion: true
+        });
+      } catch (e) {
+        console.warn('[thumb]', giftId, e);
+        c.remove();
+        resolve('');
+        return;
+      }
+      // Wait two frames so mount paints, then snapshot
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          try {
+            const url = c.toDataURL('image/png');
+            _giftThumbCache[giftId] = url;
+            resolve(url);
+          } catch (e) {
+            resolve('');
+          }
+          try { if (stop) stop(); } catch (_) {}
+          c.remove();
+        });
+      });
+    } catch (e) {
+      console.warn('[thumb bake]', giftId, e);
+      resolve('');
+    }
+  });
+}
+
+/** Preload shop thumbs one-by-one (low load). */
+function preloadShopThumbs(keys) {
+  let chain = Promise.resolve();
+  (keys || []).forEach(k => {
+    if (!CANVAS_GIFT_IDS.has(k)) return;
+    chain = chain.then(() => bakeGiftThumb(k).then(() => new Promise(r => setTimeout(r, 30))));
+  });
+  return chain;
+}
+
+/**
+ * art(k, mode)
+ * mode: 'static' → img thumb for grid (always visible)
+ *       'live'   → animated canvas (preview / messages / collection)
+ */
+const art = (k, mode) => {
+  if (!CANVAS_GIFT_IDS.has(k)) {
+    if (!ART[k]) return '';
+    return ART[k]().replace(
+      '<svg viewBox="0 0 100 100">',
+      '<svg viewBox="0 0 100 100"><ellipse class="a-sh" cx="50" cy="97" rx="24" ry="3.5" fill="#000"/>'
+    );
+  }
+  if (mode === 'static') {
+    const cached = _giftThumbCache[k];
+    if (cached) {
+      return '<img class="nex-gift-thumb" src="' + cached + '" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;display:block">';
+    }
+    // Placeholder + data attr; hydrateArts fills src after bake
+    return '<img class="nex-gift-thumb" data-gift-thumb="' + k + '" alt="" draggable="false" style="width:100%;height:100%;object-fit:contain;display:block;background:radial-gradient(circle at 40% 35%,#ffffff18,#0000 70%)">';
+  }
+  return '<canvas class="nex-canvas-gift" data-nex-gift="' + k + '" aria-label="' + esc(GIFTS[k]?.n || k) + '" role="img" style="width:100%;height:100%;display:block"></canvas>';
 };
 
 const _nexCanvasGiftMounts = new Map();
+let _hydrateGen = 0;
+
 function hydrateArts(root) {
   root = root || document;
-  if (window.NexGiftCanvas) {
-    // Stop render loops for canvases removed when a sheet/card is redrawn.
-    for (const [canvas, stop] of _nexCanvasGiftMounts) {
-      if (!canvas.isConnected) { try { stop(); } catch (_) {} _nexCanvasGiftMounts.delete(canvas); }
-    }
-    root.querySelectorAll('canvas[data-nex-gift]').forEach(canvas => {
-      if (_nexCanvasGiftMounts.has(canvas)) return;
-      try {
-        const stop = window.NexGiftCanvas.mountNexGift(canvas, canvas.dataset.nexGift);
-        _nexCanvasGiftMounts.set(canvas, stop);
-      } catch (error) {
-        console.error('[Nex Canvas gifts]', error);
-        canvas.title = 'Не удалось отрисовать подарок';
-      }
-    });
-  }
-}
 
+  // 1) Fill static thumbs sequentially
+  const thumbs = [...root.querySelectorAll('img[data-gift-thumb]')];
+  let ti = 0;
+  const gen = ++_hydrateGen;
+  const nextThumb = () => {
+    if (gen !== _hydrateGen) return;
+    if (ti >= thumbs.length) return;
+    const img = thumbs[ti++];
+    const id = img.getAttribute('data-gift-thumb');
+    if (!id || !img.isConnected) {
+      setTimeout(nextThumb, 0);
+      return;
+    }
+    bakeGiftThumb(id).then(url => {
+      if (gen !== _hydrateGen) return;
+      if (url && img.isConnected) {
+        img.src = url;
+        img.removeAttribute('data-gift-thumb');
+      }
+      setTimeout(nextThumb, 35);
+    });
+  };
+  if (thumbs.length) requestAnimationFrame(nextThumb);
+
+  // 2) Live canvases (preview / chat) — sequential mount
+  if (!window.NexGiftCanvas) return;
+  for (const [canvas, stop] of _nexCanvasGiftMounts) {
+    if (!canvas.isConnected) {
+      try { stop(); } catch (_) {}
+      _nexCanvasGiftMounts.delete(canvas);
+    }
+  }
+  const canvases = [...root.querySelectorAll('canvas[data-nex-gift]')];
+  canvases.sort((a, b) => {
+    const aw = (a.parentElement && a.parentElement.clientWidth) || 0;
+    const bw = (b.parentElement && b.parentElement.clientWidth) || 0;
+    return bw - aw;
+  });
+  let i = 0;
+  const mountNext = () => {
+    if (gen !== _hydrateGen) return;
+    if (i >= canvases.length) return;
+    const canvas = canvases[i++];
+    if (!canvas.isConnected || _nexCanvasGiftMounts.has(canvas)) {
+      setTimeout(mountNext, 0);
+      return;
+    }
+    const giftId = canvas.dataset.nexGift;
+    const heavy = ['nexx_figurine', 'indie_portrait', 'cigar', 'cursed_vhs', 'broken_crown'].includes(giftId);
+    try {
+      const box = canvas.closest('.ga, .gift-preview-art, .vart') || canvas.parentElement;
+      let w = box ? (box.clientWidth || box.offsetWidth) : 0;
+      let h = box ? (box.clientHeight || box.offsetHeight) : 0;
+      if (w < 4) w = 140;
+      if (h < 4) h = w;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      const small = w < 120;
+      const stop = window.NexGiftCanvas.mountNexGift(canvas, giftId, {
+        small,
+        fps: small ? 10 : (heavy ? 20 : 28),
+        pixelRatio: small ? 1.5 : (heavy ? 1.75 : 2)
+      });
+      _nexCanvasGiftMounts.set(canvas, stop);
+    } catch (error) {
+      console.error('[Nex Canvas gifts]', giftId, error);
+    }
+    setTimeout(mountNext, heavy ? 90 : 40);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(mountNext));
+}
 
 const GIFTS={
  // bear stays only for old inventories; not sold.
@@ -6310,10 +6522,10 @@ let sel=null;
 function ctxTarget(){const c=cur();return c&&c.t==='dm'&&!c.kind&&c.uid?{uid:c.uid,name:c.name}:null}
 function openShop(mode){if(S.guest)return toast('В гостевом режиме подарки недоступны');sel=null;
  if(mode==='self')S.gt=null;else if(mode!==true)S.gt=ctxTarget();
- drawShop();openSheet('shop');loadMarket().then(()=>drawShop()).catch(()=>{})}
-function drawShop(){const t=S.gt;const g=sel&&SHOP_GIFT_KEYS.includes(sel)?GIFTS[sel]:null;const preview=g?`<div class="gift-preview" style="--rc:${RAR[g.r][1]}"><div class="gift-preview-art">${art(sel)}</div><div class="gift-preview-copy"><b>${esc(g.n)}</b><p>${RAR[g.r][0]} подарок · При выборе можно рассмотреть анимацию перед отправкой</p><span class="gift-preview-price">${g.p} NC</span></div></div>`:`<div class="none" style="padding:12px;margin-bottom:12px">Выберите подарок, чтобы посмотреть увеличенное превью</div>`;$('s-shop').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>Подарки</h3>${bal()}</div><div class="self-gift">${av(t?{name:t.name,col:t.uid.charCodeAt(0)%7,avatar:(S.users[t.uid]||{}).avatar_url}:{name:S.me.name,avatar:S.me.avatar,col:5},40)}<div style="flex:1"><b>${t?'Подарок для '+esc(t.name):'Подарок самому себе'}</b><small style="display:block;color:var(--sub)">${t?'Получатель увидит его в своём профиле':'Попадёт в ваш инвентарь'}</small></div><button class="buy" onclick="${t?'S.gt=null;drawShop()':"pickRecipient('shop')"}">${t?'Себе':'Кому-то'}</button></div>
+ openSheet('shop');drawShop();preloadShopThumbs(SHOP_GIFT_KEYS);loadMarket().then(()=>drawShop()).catch(()=>{})}
+function drawShop(){const t=S.gt;const g=sel&&SHOP_GIFT_KEYS.includes(sel)?GIFTS[sel]:null;const preview=g?`<div class="gift-preview" style="--rc:${RAR[g.r][1]}"><div class="gift-preview-art">${art(sel,'live')}</div><div class="gift-preview-copy"><b>${esc(g.n)}</b><p>${RAR[g.r][0]} подарок · При выборе можно рассмотреть анимацию перед отправкой</p><span class="gift-preview-price">${g.p} NC</span></div></div>`:`<div class="none" style="padding:12px;margin-bottom:12px">Выберите подарок, чтобы посмотреть увеличенное превью</div>`;$('s-shop').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h3>Подарки</h3>${bal()}</div><div class="self-gift">${av(t?{name:t.name,col:t.uid.charCodeAt(0)%7,avatar:(S.users[t.uid]||{}).avatar_url}:{name:S.me.name,avatar:S.me.avatar,col:5},40)}<div style="flex:1"><b>${t?'Подарок для '+esc(t.name):'Подарок самому себе'}</b><small style="display:block;color:var(--sub)">${t?'Получатель увидит его в своём профиле':'Попадёт в ваш инвентарь'}</small></div><button class="buy" onclick="${t?'S.gt=null;drawShop()':"pickRecipient('shop')"}">${t?'Себе':'Кому-то'}</button></div>
  ${preview}
- <div class="gg" style="padding:0;margin-bottom:14px">${SHOP_GIFT_KEYS.map(k=>{const g=GIFTS[k];return `<div class="gt ${sel===k?'sel':''}" style="--rc:${RAR[g.r][1]}" onclick="sel='${k}';drawShop()"><div class="ga">${art(k)}</div><b>${g.n}</b><small style="color:${RAR[g.r][1]}">${RAR[g.r][0]}</small><span class="pr">${g.p} NC</span></div>`}).join('')}</div>
+ <div class="gg" style="padding:0;margin-bottom:14px">${SHOP_GIFT_KEYS.map(k=>{const g=GIFTS[k];return `<div class="gt ${sel===k?'sel':''}" style="--rc:${RAR[g.r][1]}" onclick="sel='${k}';drawShop()"><div class="ga">${art(k,'static')}</div><b>${g.n}</b><small style="color:${RAR[g.r][1]}">${RAR[g.r][0]}</small><span class="pr">${g.p} NC</span></div>`}).join('')}</div>
  <button class="btn" ${g?'':'disabled'} onclick="sendGift()">${g?`${t?'Подарить':'Купить себе'} за ${g.p} NC`:'Выберите подарок'}</button>`;hydrateArts($('s-shop'))}
 
 async function sendGift(){const g=SHOP_GIFT_KEYS.includes(sel)?GIFTS[sel]:null;if(!g)return;if(S.balance<g.p)return toast('Недостаточно NC');const t=S.gt;
@@ -6336,7 +6548,7 @@ let toT;function toSearch(){clearTimeout(toT);const q=$('toq').value.trim();
  toT=setTimeout(async()=>{try{const r=await api('/users/search?q='+encodeURIComponent(q));if(!$('toq')||$('toq').value.trim()!==q)return;const ids=new Set(local.map(x=>x.id));paintTo(local.concat((r.users||[]).filter(u=>!ids.has(u.id)&&u.id!==S.me.id)),q)}catch(e){}},300)}
 function paintTo(a,q){a.forEach(u=>{S.users[u.id]=Object.assign(S.users[u.id]||{},u)});$('tolist').innerHTML=a.map(u=>`<div class="ci" style="margin:0" onclick="chooseTo('${u.id}')">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url},44)}<div class="cb"><div class="cn">${esc(u.name)}${verifiedBadge(u.verified)}</div><div class="cp">@${esc(u.username||'')}</div></div></div>`).join('')||`<div class="none">${q?'Никого не найдено':'Начните вводить имя или @username'}</div>`}
 async function chooseTo(uid){const u=S.users[uid];if(!u)return;const P=S.pend||{};
- if(S.pur==='shop'){S.gt={uid,name:u.name};closeSheet('to');drawShop();openSheet('shop');return}
+ if(S.pur==='shop'){S.gt={uid,name:u.name};closeSheet('to');openSheet('shop');drawShop();return}
  try{
   if(S.pur==='gift'){
     if(!P.itemId)return toast('Не удалось определить подарок. Обновите инвентарь и попробуйте снова');

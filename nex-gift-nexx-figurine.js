@@ -1497,7 +1497,7 @@ const Renderer = {
     if (figurineCache || figurineCacheFailed) return figurineCache;
     try {
       ensureTextures();
-      const size = 1024; // enough detail, much cheaper than 2048 every frame
+      const size = 720; // sharper in shop without full 1024 cost
       const c = document.createElement('canvas');
       c.width = size;
       c.height = size;
@@ -1668,7 +1668,7 @@ const Renderer = {
         ctx.restore();
       }
       // small debris dots
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 6; i++) {
         const a = i / 10 * Math.PI * 2 + t;
         const r = 20 + breakT * 70;
         ctx.save();
@@ -1715,7 +1715,7 @@ const Renderer = {
     // sparkles on launch
     if (flyT > 0.05 && flyT < 0.9) {
       const sp = (flyT - 0.05) / 0.85;
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 8; i++) {
         const a = (i / 14) * Math.PI * 2 + t * 1.4;
         const r = 30 + sp * 100;
         const x = Math.cos(a) * r;

@@ -1524,6 +1524,9 @@ const saccade = {
 
 
   let assetsReady = false;
+  let frameCache = null; // { frames: HTMLCanvasElement[], cycle: number }
+  let baking = false;
+
   function ensureAssets() {
     if (assetsReady || !ctx) return;
     try {
@@ -1535,100 +1538,62 @@ const saccade = {
     }
   }
 
-  /**
-   * Draw one frame into Nex gift space (origin at center, ~512 unit frame).
-   * Uses original character drawing with synthetic scale and time.
-   */
-  function drawIndiePortraitGift(targetCtx, t) {
-    ensureAssets();
-    if (!targetCtx) return;
-
-    const dt = 1 / 60;
-    // Match original framing: character scale relative to frame
-    const charScale = 420;
+  /** Paint one logical frame into an offscreen canvas (character only, no topo bg). */
+  function paintCharacterFrame(targetCtx, t, size) {
+    const dt = 1 / 20;
+    const charScale = size * 0.82;
     const breath = Math.sin(t * 1.45);
     const headBob = Math.sin(t * 1.45 - 0.45) * 0.0085;
     const headTilt = Math.sin(t * 0.72) * 0.015 - 0.024;
     const windGust = -0.82 - 0.44 * Math.sin(t * 0.88) - 0.26 * Math.sin(t * 2.08 + 1.1);
     const emberPulse = Math.pow(0.5 + 0.5 * Math.sin(t * 1.55 + Math.sin(t * 0.52) * 1.75), 2.3);
-
-    // blink
     let blinkState = 0;
     const blinkCycle = (t * 0.28) % 5.5;
     if (blinkCycle > 5.0) {
       const p = (blinkCycle - 5.0) / 0.5;
-      blinkState = p < 0.5 ? Math.sin(p * 2 * Math.PI * 0.5) : Math.cos((p - 0.5) * 2 * Math.PI * 0.5);
+      blinkState = p < 0.5 ? Math.sin(p * Math.PI) : Math.cos((p - 0.5) * Math.PI);
     }
-
     const eyeOffsetX = Math.sin(t * 0.6) * 0.04;
     const eyeOffsetY = Math.cos(t * 0.5) * 0.03;
-    const px = Math.sin(t * 0.46) * 0.15;
-    const py = Math.cos(t * 0.34) * 0.1;
+    const px = Math.sin(t * 0.46) * 0.12;
+    const py = Math.cos(t * 0.34) * 0.08;
 
     targetCtx.save();
-    // slight vertical adjust so head sits in gift card
-    targetCtx.translate(0, 30);
-
-    // Soft dark backdrop disk (gift-friendly, not full topo field)
-    targetCtx.save();
-    const bg = targetCtx.createRadialGradient(0, 0, 40, 0, 20, 240);
-    bg.addColorStop(0, 'rgba(20,22,28,0.0)');
-    bg.addColorStop(0.6, 'rgba(12,14,18,0.35)');
-    bg.addColorStop(1, 'rgba(5,5,7,0.0)');
-    targetCtx.fillStyle = bg;
-    targetCtx.beginPath();
-    targetCtx.arc(0, 10, 240, 0, Math.PI * 2);
-    targetCtx.fill();
-    targetCtx.restore();
-
+    targetCtx.translate(size / 2, size / 2 + size * 0.04);
     try {
-      // Back hair
+      // Back hair — subsample locks for speed
       targetCtx.save();
-      targetCtx.translate(px * 8, py * 8 + headBob * charScale);
+      targetCtx.translate(px * 6, py * 6 + headBob * charScale);
       targetCtx.rotate(headTilt);
       if (typeof BACK_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < BACK_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < BACK_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, BACK_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
       targetCtx.restore();
 
-      // Hoodie
       targetCtx.save();
-      targetCtx.translate(px * 12, py * 12);
+      targetCtx.translate(px * 10, py * 10);
       drawHoodie(targetCtx, charScale, breath);
       targetCtx.restore();
 
-      // Neck
       targetCtx.save();
-      targetCtx.translate(px * 16, py * 16 + headBob * 0.5 * charScale);
+      targetCtx.translate(px * 12, py * 12 + headBob * 0.5 * charScale);
       drawNeck(targetCtx, charScale);
       targetCtx.restore();
 
-      // Drawstrings
-      targetCtx.save();
-      targetCtx.translate(px * 18, py * 18);
-      const collarBreathY = -breath * 0.011;
-      if (typeof leftString !== 'undefined' && leftString.update) {
-        leftString.update(-0.042, 0.355 + collarBreathY, windGust, t, dt);
-        rightString.update(0.068, 0.352 + collarBreathY, windGust, t, dt);
-        leftString.draw(targetCtx, charScale);
-        rightString.draw(targetCtx, charScale);
-      }
-      targetCtx.restore();
+      // Skip Verlet drawstrings in gift mode (expensive, barely visible at small size)
 
-      // Head / face / cigarette / hair
       targetCtx.save();
-      targetCtx.translate(px * 24, py * 24 + headBob * charScale);
+      targetCtx.translate(px * 18, py * 18 + headBob * charScale);
       targetCtx.rotate(headTilt);
-
       drawFaceAndFeatures(targetCtx, charScale, blinkState, emberPulse, eyeOffsetX, eyeOffsetY);
       const cigTipLocal = drawCigarette(targetCtx, charScale, emberPulse);
 
       targetCtx.save();
-      targetCtx.translate(px * 4, py * 4);
+      targetCtx.translate(px * 3, py * 3);
       if (typeof SIDE_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < SIDE_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < SIDE_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, SIDE_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
@@ -1640,26 +1605,75 @@ const saccade = {
       drawHeadband(targetCtx, charScale);
       drawHairCrownCore(targetCtx, charScale);
       if (typeof CROWN_HAIR_LOCKS !== 'undefined') {
-        for (let i = 0; i < CROWN_HAIR_LOCKS.length; i++) {
+        for (let i = 0; i < CROWN_HAIR_LOCKS.length; i += 2) {
           drawHairLock(targetCtx, charScale, CROWN_HAIR_LOCKS[i], t, windGust, emberPulse);
         }
       }
       targetCtx.restore();
 
-      // Smoke from cigarette tip
-      const cosT = Math.cos(headTilt);
-      const sinT = Math.sin(headTilt);
-      const tipWorldX = cigTipLocal.x * cosT - cigTipLocal.y * sinT;
-      const tipWorldY = cigTipLocal.x * sinT + cigTipLocal.y * cosT + headBob;
-      if (typeof updateAndDrawSmoke === 'function') {
-        updateAndDrawSmoke(targetCtx, dt, t, tipWorldX, tipWorldY, charScale, windGust, emberPulse);
+      // Lightweight smoke (no particle system update every sub-frame during bake)
+      const cosT = Math.cos(headTilt), sinT = Math.sin(headTilt);
+      const tipX = (cigTipLocal.x * cosT - cigTipLocal.y * sinT) * charScale;
+      const tipY = (cigTipLocal.x * sinT + cigTipLocal.y * cosT + headBob) * charScale;
+      for (let i = 0; i < 4; i++) {
+        const p = (t * 0.2 + i * 0.2) % 1;
+        const x = tipX + Math.sin(t * 0.8 + i) * (8 + p * 20);
+        const y = tipY - p * 70;
+        targetCtx.save();
+        targetCtx.globalAlpha = (1 - p) * 0.22;
+        targetCtx.beginPath();
+        targetCtx.ellipse(x, y, 6 + p * 16, 5 + p * 12, 0, 0, Math.PI * 2);
+        targetCtx.fillStyle = 'rgba(190,195,205,0.7)';
+        targetCtx.fill();
+        targetCtx.restore();
       }
       targetCtx.restore();
     } catch (e) {
-      console.warn('[indie_portrait] draw', e);
+      console.warn('[indie_portrait] frame', e);
     }
-
     targetCtx.restore();
+  }
+
+  function ensureFrameCache() {
+    if (frameCache || baking) return frameCache;
+    baking = true;
+    try {
+      ensureAssets();
+      const N = 16; // 16 prebaked frames — smooth enough, cheap to play back
+      const size = 480;
+      const cycle = 4.0;
+      const frames = [];
+      for (let i = 0; i < N; i++) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const cctx = c.getContext('2d', { alpha: true });
+        paintCharacterFrame(cctx, (i / N) * cycle, size);
+        frames.push(c);
+      }
+      frameCache = { frames, cycle, size };
+    } catch (e) {
+      console.warn('[indie_portrait] bake', e);
+    }
+    baking = false;
+    return frameCache;
+  }
+
+  /**
+   * Gift draw: play prebaked frames (one heavy bake, then just drawImage).
+   */
+  function drawIndiePortraitGift(targetCtx, t) {
+    const cache = ensureFrameCache();
+    if (cache && cache.frames.length) {
+      const idx = Math.floor(((t % cache.cycle) / cache.cycle) * cache.frames.length) % cache.frames.length;
+      const img = cache.frames[idx];
+      const s = 360; // display size in gift coords
+      targetCtx.drawImage(img, -s / 2, -s / 2 - 10, s, s);
+      return;
+    }
+    // Fallback live (slow path)
+    ensureAssets();
+    paintCharacterFrame(targetCtx, t, 360);
   }
 
   global.NexGiftIndiePortrait = {
