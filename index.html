@@ -5720,7 +5720,7 @@ function renderMsgs(){const c=cur();if(!c)return;let h='',pd='',pv=null;
   const fw=m.fwd?`<span class="fw">Переслано от ${esc(m.fwd)}</span>`:'';
   const nw=m.id===S.newId?'new':'';
   if(m.flask){h+=flaskHtml(m,out,meta);return}
-  if(m.gift&&GIFTS[m.gift.k]){const g=GIFTS[m.gift.k],R=RAR[g.r];h+=`<div class="gcard ${nw}" data-mid="${m.id}" style="--rc:${R[1]}" onclick="viewGift('${m.gift.k}',${m.gift.num})">${pat()}${m.fwd?`<small>Переслано от ${esc(m.fwd)}</small>`:''}<div class="ga">${art(m.gift.k)}</div><b>${g.n} #${m.gift.num}</b><small>${m.fwd?'Сохранённый подарок':out?'Вы отправили подарок':'Вам отправили подарок'}</small><br><span class="rt">${R[0]}</span>${meta}</div>${reactionHtml(m)}`;return}
+  if(m.gift&&GIFTS[m.gift.k]){const g=GIFTS[m.gift.k],R=RAR[g.r];h+=`<div class="gcard ${nw}" data-mid="${m.id}" style="--rc:${R[1]}" onclick="viewGift('${m.gift.k}',${m.gift.num})">${pat()}${m.fwd?`<small>Переслано от ${esc(m.fwd)}</small>`:''}<div class="ga">${art(m.gift.k,'static')}</div><b>${g.n} #${m.gift.num}</b><small>${m.fwd?'Сохранённый подарок':out?'Вы отправили подарок':'Вам отправили подарок'}</small><br><span class="rt">${R[0]}</span>${meta}</div>${reactionHtml(m)}`;return}
   if(m.numgift){h+=`<div class="gcard ${nw}" data-mid="${m.id}" style="--rc:#4ea1ff">${pat()}${m.fwd?`<small>Переслано от ${esc(m.fwd)}</small>`:''}<div class="numga">${ic('phone')}</div><b class="mono">${esc(m.numgift)}</b><small>${m.fwd?'Сохранённый номер':out?'Вы подарили анонимный номер':'Вам подарили анонимный номер'}</small><br><span class="rt">Анонимный номер</span>${meta}</div>${reactionHtml(m)}`;return}
   const au=!out&&first&&c.t==='group'&&m.au?`<span class="au" style="color:${GR[m.ac%7][0]}">${esc(m.au)}</span>`:'';
   const fileSizeLabel=value=>{const n=Number(value)||0;return n>=1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ'};
@@ -6368,7 +6368,7 @@ const COLLECTION_FILTERS=[['all','Все'],['common','Обычные'],['rare','
 let collectionFilter='all';
 function collectionStats(gifts){const valid=(gifts||[]).filter(g=>GIFTS[g.k]);const types=new Set(valid.map(g=>g.k));return {total:valid.length,types:types.size,rare:valid.filter(g=>GIFTS[g.k].r==='rare').length}}
 function openGiftCollection(gifts,title){const list=(gifts||[]).filter(g=>GIFTS[g.k]).slice().sort((a,b)=>(Number(b.ts)||Number(b.num)||0)-(Number(a.ts)||Number(a.num)||0));collectionFilter='all';
- const draw=()=>{const filtered=collectionFilter==='all'?list:list.filter(g=>GIFTS[g.k].r===collectionFilter);const stats=collectionStats(list);$('s-act').innerHTML=`<div class="collection-head"><div><h3>${esc(title||'Коллекция подарков')}</h3><p class="sub">${stats.total} экземпляров · ${stats.types} вида</p></div><div class="collection-stat">🎁 <b>${stats.total}</b></div></div><div class="collection-filters">${COLLECTION_FILTERS.map(([id,label])=>`<button class="collection-filter ${collectionFilter===id?'active':''}" onclick="collectionFilter='${id}';openGiftCollectionRender()">${label}${id==='all'?' ('+stats.total+')':''}</button>`).join('')}</div>${filtered.length?`<div class="gg collection-grid">${filtered.map(g=>{const gift=GIFTS[g.k],rar=RAR[gift.r];return `<button class="gt" style="--rc:${rar[1]}" onclick="viewGift('${g.k}',${Number(g.num)||0},'${esc(g.id||'')}')">${pat()}<div class="ga">${art(g.k)}</div><b>${esc(gift.n)}</b><small>#${Number(g.num)||'—'} · ${rar[0]}</small></button>`}).join('')}</div>`:'<div class="none" style="padding:20px">В этой категории пока нет подарков</div>'}<button class="act" onclick="closeSheet('act')">Закрыть</button>`;hydrateArts($('s-act'))};
+ const draw=()=>{const filtered=collectionFilter==='all'?list:list.filter(g=>GIFTS[g.k].r===collectionFilter);const stats=collectionStats(list);$('s-act').innerHTML=`<div class="collection-head"><div><h3>${esc(title||'Коллекция подарков')}</h3><p class="sub">${stats.total} экземпляров · ${stats.types} вида</p></div><div class="collection-stat">🎁 <b>${stats.total}</b></div></div><div class="collection-filters">${COLLECTION_FILTERS.map(([id,label])=>`<button class="collection-filter ${collectionFilter===id?'active':''}" onclick="collectionFilter='${id}';openGiftCollectionRender()">${label}${id==='all'?' ('+stats.total+')':''}</button>`).join('')}</div>${filtered.length?`<div class="gg collection-grid">${filtered.map(g=>{const gift=GIFTS[g.k],rar=RAR[gift.r];return `<button class="gt" style="--rc:${rar[1]}" onclick="viewGift('${g.k}',${Number(g.num)||0},'${esc(g.id||'')}')">${pat()}<div class="ga">${art(g.k,'static')}</div><b>${esc(gift.n)}</b><small>#${Number(g.num)||'—'} · ${rar[0]}</small></button>`}).join('')}</div>`:'<div class="none" style="padding:20px">В этой категории пока нет подарков</div>'}<button class="act" onclick="closeSheet('act')">Закрыть</button>`;hydrateArts($('s-act'))};
  window.openGiftCollectionRender=draw;draw();openSheet('act')}
 function drawUser(){const u=S.card,me=u.id===S.me.id,nums=u.numbers||[],gs=u.gifts||[],ratingCount=Number(u.ratingCount)||0,ratingAverage=Number(u.ratingAverage)||0;
  $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},84)}
@@ -6564,15 +6564,37 @@ async function chooseTo(uid){const u=S.users[uid];if(!u)return;const P=S.pend||{
   }
   closeSheet('to');toast((S.pur==='gift'?'Подарок отправлен: ':'Номер подарен: ')+u.name);await refreshMe();sync();if(S.pur==='num')openNums()
  }catch(e){toast(errMsg(e))}}
-function viewGift(k,num,itemId){const g=GIFTS[k];if(!g)return;const R=RAR[g.r];
- $('s-view').innerHTML=`<div class="vbg" style="--rc:${R[1]}">${pat()}<div class="vart" onclick="this.classList.remove('bounce');void this.offsetWidth;this.classList.add('bounce');burst(this)">${art(k)}</div></div>
- <h3>${g.n} #${num}</h3><p class="sub">${num.toLocaleString('ru')} из ${g.s.toLocaleString('ru')}</p>
+function viewGift(k,num,itemId){
+ const g=GIFTS[k];if(!g)return;const R=RAR[g.r];
+ const mine=itemId?(S.mine||[]).find(x=>x&&x.id===itemId):null;
+ const isHidden=!!(mine&&mine.hidden);
+ const hideBtn=itemId?`<button class="btn sec" style="margin-top:8px" onclick="toggleGiftHidden('${String(itemId).replace(/'/g,"\\'")}');">${isHidden?'👁 Показать в профиле':'👁‍🗨 Скрыть из профиля'}</button>`:'';
+ $('s-view').innerHTML=`<div class="vbg" style="--rc:${R[1]}">${pat()}<div class="vart" onclick="this.classList.remove('bounce');void this.offsetWidth;this.classList.add('bounce');burst(this)">${art(k,'live')}</div></div>
+ <h3>${g.n} #${num}</h3><p class="sub">№ ${num.toLocaleString('ru')} в коллекции «${esc(g.n)}» · лимит ${g.s.toLocaleString('ru')}</p>
  <div class="prop"><span>Редкость</span><span style="color:${R[1]}">${R[0]}</span></div>
  <div class="prop"><span>Модель</span><span>${MODELS[num%3]}<i>${R[2]}</i></span></div>
  <div class="prop"><span>Фон</span><span>${BACKS[num%5]}<i>2%</i></span></div>
  <div class="prop"><span>Символ</span><span>${SYMS[num%5]}<i>3%</i></span></div>
+ ${isHidden?'<p class="sub" style="margin-top:8px">Этот подарок скрыт из публичного профиля</p>':''}
  ${itemId?`<button class="btn" style="margin-top:16px" onclick="S.pend={itemId:'${itemId}'};pickRecipient('gift')">${ic('gift','sm')} Подарить</button>`:`<p class="sub" style="margin-top:12px">Чтобы подарить из инвентаря, откройте подарок сразу после покупки (id хранится локально).</p>`}
- <button class="btn sec" style="margin-top:8px" onclick="closeSheet('view')">Закрыть</button>`;openSheet('view');hydrateArts($('s-view'));setTimeout(()=>burst(document.querySelector('.vart')),280)}
+ ${hideBtn}
+ <button class="btn sec" style="margin-top:8px" onclick="closeSheet('view')">Закрыть</button>`;
+ openSheet('view');hydrateArts($('s-view'));setTimeout(()=>burst(document.querySelector('.vart')),280);
+}
+async function toggleGiftHidden(itemId){
+ if(!itemId)return;
+ const mine=(S.mine||[]).find(x=>x&&x.id===itemId);
+ const next=!((mine&&mine.hidden));
+ try{
+  const r=await api('/gifts/hide',{method:'POST',body:JSON.stringify({id:itemId,hidden:next})});
+  if(r.gifts){S.mine=r.gifts;persistGiftIds(S.me.id,S.mine)}
+  else if(mine){mine.hidden=next}
+  toast(next?'Подарок скрыт из профиля':'Подарок снова виден в профиле');
+  closeSheet('view');
+  if(typeof window.openGiftCollectionRender==='function')try{window.openGiftCollectionRender()}catch(e){}
+  renderProfile();
+ }catch(e){toast(errMsg(e))}
+}
 async function loadMarket(){try{const r=await api('/market');
   S.pool=(r.numbers||[]).map(n=>[n.display,n.price,n.number]);
   // Backend is source of truth for prices; rarity/art stay client-side.
