@@ -324,7 +324,30 @@ button:active,.di:active,.ci:active{transform:scale(.985)}
 .flask-card .flask-unlock{margin-top:8px;width:100%}
 .flask-menu{display:flex;flex-direction:column;gap:10px}
 .flask-menu textarea{width:100%;min-height:90px;background:var(--bg);border:1px solid #ffffff18;border-radius:12px;padding:10px;color:var(--txt);resize:vertical}
-.flask-menu input[type=datetime-local]{width:100%;background:var(--bg);border:1px solid #ffffff18;border-radius:12px;padding:10px;color:var(--txt)}
+.flask-menu input[type=datetime-local]{display:none}
+/* Custom date/time picker (no browser native UI) */
+.nex-dt{display:flex;flex-direction:column;gap:10px}
+.nex-dt-row{display:flex;gap:8px;align-items:stretch}
+.nex-dt-col{flex:1;min-width:0;background:var(--bg);border:1px solid #ffffff18;border-radius:12px;padding:6px 0;max-height:160px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.nex-dt-col button{display:block;width:100%;padding:8px 4px;text-align:center;font-size:14px;color:var(--sub);scroll-snap-align:center;border-radius:8px}
+.nex-dt-col button.on{background:#2aabee28;color:var(--txt);font-weight:700}
+.nex-dt-preview{text-align:center;padding:10px;border-radius:12px;background:#ffffff0c;font-weight:600;font-size:15px}
+.nex-dt-label{font-size:12px;color:var(--sub);text-align:center;margin-bottom:2px}
+/* Frame gift card in chat */
+.frame-gcard{margin:12px auto;width:210px;border-radius:18px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 28%,#2aabee40,#0f1620 78%);border:1px solid #2aabee44}
+.frame-gcard .frame-preview{width:88px;height:88px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:700;background:#1a2836}
+/* Pinned gifts orbiting avatar */
+.pin-orbit{position:absolute;inset:-18px;pointer-events:none;z-index:3}
+.pin-orbit .pin-gift{position:absolute;width:36px;height:36px;border-radius:10px;overflow:hidden;animation:pin-float 6s ease-in-out infinite}
+.pin-orbit .pin-gift img,.pin-orbit .pin-gift canvas{width:100%;height:100%;object-fit:contain}
+@keyframes pin-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.worn-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:4px;vertical-align:-3px;border-radius:5px;overflow:hidden}
+.worn-badge img{width:100%;height:100%;object-fit:contain}
+.alias-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.alias-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
+.alias-row b{font-weight:600}
+.profile-wear-theme{transition:background .35s,border-color .35s}
+
 
 .rxline{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;clear:both}.rx-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:12px;background:#07111c55;border:1px solid #ffffff20;color:#e6f0f8;font-size:12px;min-height:26px}.rx-chip.mine{background:#2aabee30;border-color:#62baffaa}.rx-svg{width:21px;height:21px;display:block;overflow:visible;animation:rx-in .24s cubic-bezier(.2,1.4,.4,1)}.rx-svg path,.rx-svg circle,.rx-svg polygon,.rx-svg line{vector-effect:non-scaling-stroke}.rx-chip:active .rx-svg,.rx-option:active .rx-svg{animation:rx-pop .35s ease}
 @keyframes rx-in{from{transform:scale(.45) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}@keyframes rx-pop{50%{transform:scale(1.45) rotate(9deg)}}
@@ -446,6 +469,16 @@ body[data-nex-theme="light"][data-nex-wallpaper="mint"] .msgs{background-color:#
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 14.5A8.5 8.5 0 119.5 3 7 7 0 0021 14.5z"/></symbol>
 <symbol id="i-devices" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 11l-5 4.5L17.5 22 12 18.5 6.5 22 8 15.5 3 11l6.5-1.5z"/></symbol>
+
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.7 10.7A3 3 0 0012 15a3 3 0 002.3-1.3M9.9 5.1A11 11 0 0112 5c6 0 10 7 10 7a18 18 0 01-4.2 4.6M6.1 6.1C4 7.8 2 12 2 12s4 7 10 7a10 10 0 004.4-1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 7h3l-6 6-6-6h3L8 3z"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3zM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14zM18 13l.7 1.8L20.5 15l-1.8.7L18 17.5l-.7-1.8L15.5 15l1.8-.7L18 13z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 18a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 14h7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M5 19l1.5-1.5"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 4M12 17h.01"/></symbol>
 <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
@@ -5137,9 +5170,9 @@ function nexMediaUrl(url){const u=String(url||'');if(!u)return '';return /^(http
 function nexSettingsOption(label,active,onclick){return `<button class="nex-setting-option ${active?'active':''}" onclick="${onclick}">${label}</button>`}
 function openAppearanceSettings(){
  $('s-act').innerHTML=`<h3>Оформление Nex</h3><p class="sub">Настройки применяются только на этом устройстве.</p>
- <div class="nex-setting-group"><div class="nex-setting-label">Тема приложения</div><div class="nex-setting-grid">${nexSettingsOption('🌙 Тёмная',nexAppSettings.theme==='dark',"setNexSetting('theme','dark');openAppearanceSettings()")}${nexSettingsOption('☀️ Светлая',nexAppSettings.theme==='light',"setNexSetting('theme','light');openAppearanceSettings()")}</div></div>
+ <div class="nex-setting-group"><div class="nex-setting-label">Тема приложения</div><div class="nex-setting-grid">${nexSettingsOption(ic('moon','sm')+' Тёмная',nexAppSettings.theme==='dark',"setNexSetting('theme','dark');openAppearanceSettings()")}${nexSettingsOption(ic('sun','sm')+' Светлая',nexAppSettings.theme==='light',"setNexSetting('theme','light');openAppearanceSettings()")}</div></div>
  <div class="nex-setting-group"><div class="nex-setting-label">Размер текста</div><div class="nex-setting-grid">${nexSettingsOption('Маленький',nexAppSettings.fontSize==='small',"setNexSetting('fontSize','small');openAppearanceSettings()")}${nexSettingsOption('Обычный',nexAppSettings.fontSize==='normal',"setNexSetting('fontSize','normal');openAppearanceSettings()")}${nexSettingsOption('Крупный',nexAppSettings.fontSize==='large',"setNexSetting('fontSize','large');openAppearanceSettings()")}</div></div>
- <div class="nex-setting-group"><div class="nex-setting-label">Фон переписки</div><div class="nex-setting-grid">${nexSettingsOption('Классический',nexAppSettings.wallpaper==='classic',"setNexSetting('wallpaper','classic');openAppearanceSettings()")}${nexSettingsOption('🌊 Океан',nexAppSettings.wallpaper==='ocean',"setNexSetting('wallpaper','ocean');openAppearanceSettings()")}${nexSettingsOption('🌌 Аметист',nexAppSettings.wallpaper==='plum',"setNexSetting('wallpaper','plum');openAppearanceSettings()")}${nexSettingsOption('🌿 Нефрит',nexAppSettings.wallpaper==='mint',"setNexSetting('wallpaper','mint');openAppearanceSettings()")}</div></div>
+ <div class="nex-setting-group"><div class="nex-setting-label">Фон переписки</div><div class="nex-setting-grid">${nexSettingsOption('Классический',nexAppSettings.wallpaper==='classic',"setNexSetting('wallpaper','classic');openAppearanceSettings()")}${nexSettingsOption('Океан',nexAppSettings.wallpaper==='ocean',"setNexSetting('wallpaper','ocean');openAppearanceSettings()")}${nexSettingsOption('Аметист',nexAppSettings.wallpaper==='plum',"setNexSetting('wallpaper','plum');openAppearanceSettings()")}${nexSettingsOption('🌿 Нефрит',nexAppSettings.wallpaper==='mint',"setNexSetting('wallpaper','mint');openAppearanceSettings()")}</div></div>
  <button class="act" onclick="closeSheet('act')">Готово</button>`;openSheet('act')
 }
 function openChatPreferences(){
@@ -5174,14 +5207,14 @@ async function loadNexSessions(){
    const title=current?'Это устройство':(item.device||'Неизвестное устройство');
    const when=item.lastSeenAt?'Последняя активность: '+nexSessionDate(item.lastSeenAt):'Активность неизвестна';
    const created=item.createdAt?'Вход: '+nexSessionDate(item.createdAt):'';
-   return `<div class="nex-session-card"><div class="nex-session-icon">${current?'📱':'💻'}</div><div class="nex-session-info"><b>${esc(title)}</b><small>${esc(item.device||currentDeviceName())}</small><small>${esc(when)}${created?' · '+esc(created):''}</small></div>${current?'<span class="nex-session-current">Текущая</span>':`<button class="nex-session-revoke" onclick="revokeNexSession('${String(item.id).replace(/[^a-zA-Z0-9_-]/g,'')}')">Завершить</button>`}</div>`;
+   return `<div class="nex-session-card"><div class="nex-session-icon">${current?ic('phone','sm'):ic('pc','sm')}</div><div class="nex-session-info"><b>${esc(title)}</b><small>${esc(item.device||currentDeviceName())}</small><small>${esc(when)}${created?' · '+esc(created):''}</small></div>${current?'<span class="nex-session-current">Текущая</span>':`<button class="nex-session-revoke" onclick="revokeNexSession('${String(item.id).replace(/[^a-zA-Z0-9_-]/g,'')}')">Завершить</button>`}</div>`;
   }).join('');
   const otherCount=sessions.filter(item=>item.id!==currentId&&!item.current).length;
   const events=Array.isArray(sec.events)?sec.events:[];
   const eventRows=events.slice(0,12).map(ev=>{
     const ok=ev.type==='login_success';
     const label=ok?'Успешный вход':'Попытка входа';
-    const icon=ok?'✅':'⚠️';
+    const icon=ok?ic('check','sm'):ic('warn','sm');
     return `<div class="nex-session-card"><div class="nex-session-icon">${icon}</div><div class="nex-session-info"><b>${label}</b><small>${esc(ev.device||'Устройство')}${ev.ip?' · '+esc(ev.ip):''}</small><small>${esc(nexSessionDate(ev.ts))}</small></div></div>`;
   }).join('');
   panel.innerHTML=`<h3>Активные сессии</h3><p class="sub">Устройства, на которых открыт твой аккаунт Nex. Максимум ${Number(data.maxSessions)||20} сессий.</p>${rows||'<p class="nex-setting-note">Активных сессий не найдено.</p>'}<div class="nex-session-actions">${otherCount?'<button class="act danger" onclick="revokeOtherNexSessions()">Завершить все остальные сеансы</button>':''}<button class="act" onclick="closeSheet('act')">Готово</button></div><h3 style="margin-top:18px">Уведомления о входе</h3><p class="sub">Последние успешные входы и неудачные попытки.</p>${eventRows||'<p class="nex-setting-note">Пока нет событий безопасности.</p>'}<p class="nex-setting-note">После завершения сеанса устройство потеряет доступ к аккаунту. Текущая сессия защищена от случайного завершения.</p>`;
@@ -5928,7 +5961,7 @@ function heartbeat(){if(!getToken()||document.hidden)return;api('/presence/heart
 function markChatRead(c){if(!c||!c.uid||c.kind||c.uid===S.me.id||!getToken())return;const now=Date.now();if(now-(readSignalAt[c.uid]||0)<1200)return;readSignalAt[c.uid]=now;api('/chats/read',{method:'POST',body:JSON.stringify({to:c.uid})}).then(r=>{if(r.changed&&cur()&&cur().uid===c.uid)sync()}).catch(()=>{})}
 function typingInput(){const c=cur();if(!c||c.kind||!c.uid||c.uid===S.me.id)return;const active=!!$('inp').value.trim();if(!active){stopTyping();return}const now=Date.now();if(now-lastTypingSignal>1800){lastTypingSignal=now;api('/typing',{method:'POST',body:JSON.stringify({to:c.uid,typing:true})}).catch(()=>{})}clearTimeout(typingTimer);typingTimer=setTimeout(stopTyping,3500)}
 function stopTyping(){clearTimeout(typingTimer);typingTimer=null;lastTypingSignal=0;const c=cur();if(c&&c.uid&&c.kind!=='saved')api('/typing',{method:'POST',body:JSON.stringify({to:c.uid,typing:false})}).catch(()=>{})}
-function renderPinnedBanner(c){const el=$('pinnedBanner');if(!el)return;const pin=S.pins&&S.pins[c.uid],active=!!(pin&&!c.kind);el.hidden=!active;$('msgs').classList.toggle('has-pin',active);if(!active)return;const m=(c.msgs||[]).find(x=>x.id===pin.messageId);el.innerHTML=`📌 Закреплено: ${esc(m?(m.text||m.file&&m.file.name||'Сообщение'):'Закреплённое сообщение')}`}
+function renderPinnedBanner(c){const el=$('pinnedBanner');if(!el)return;const pin=S.pins&&S.pins[c.uid],active=!!(pin&&!c.kind);el.hidden=!active;$('msgs').classList.toggle('has-pin',active);if(!active)return;const m=(c.msgs||[]).find(x=>x.id===pin.messageId);el.innerHTML=`${ic('pin','sm')} Закреплено: ${esc(m?(m.text||m.file&&m.file.name||'Сообщение'):'Закреплённое сообщение')}`}
 function openPinnedMessage(){const c=cur(),pin=c&&S.pins&&S.pins[c.uid];if(!pin)return jumpToMsg('');jumpToMsg(pin.messageId)}
 function jumpToMsg(id){if(!id)return;const el=document.querySelector(`[data-mid="${CSS.escape(id)}"]`);if(!el)return toast('Сообщение недоступно');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('new');setTimeout(()=>el.classList.remove('new'),900)}
 
@@ -6019,15 +6052,15 @@ function nexDateFrom(s){const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/)
 function nexRoman(n){if(!Number.isInteger(n)||n<1||n>3999999)throw Error('Введите целое число от 1 до 3 999 999');const vals=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let o='';for(const [v,s] of vals){while(n>=v){o+=s;n-=v}}return o}
 const NEX_MORSE={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',а:'.-',б:'-...',в:'.--',г:'--.',д:'-..',е:'.',ё:'.',ж:'...-',з:'--..',и:'..',й:'.---',к:'-.-',л:'.-..',м:'--',н:'-.',о:'---',п:'.--.',р:'.-.',с:'...',т:'-',у:'..-',ф:'..-.',х:'....',ц:'-.-.',ч:'---.',ш:'----',щ:'--.-',ъ:'--.--',ы:'-.--',ь:'-..-',э:'..-..',ю:'..--',я:'.-.-.','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',' ': '/'};
 function nexMorse(a){const s=String(a||'').trim();if(!s)throw Error('Укажите текст');if(/^[.\-/\s]+$/.test(s)){const rev=Object.fromEntries(Object.entries(NEX_MORSE).map(([k,v])=>[v,k]));return s.split(/\s+/).map(x=>x==='/'?' ':rev[x]||'?').join('')}return Array.from(s.toLowerCase()).map(c=>NEX_MORSE[c]||'?').join(' ')}
-function nexCommandReply(name,body){return ({calc:'🧮 Калькулятор Nex',percent:'📊 Проценты · Nex',convert:'🔄 Конвертер · Nex',sum:'➕ Сумма · Nex',avg:'📈 Среднее · Nex',min:'⬇️ Минимум · Nex',max:'⬆️ Максимум · Nex',date:'📅 Дата · Nex',time:'🕒 Время · Nex',days:'🗓️ Дни до даты · Nex',age:'🎂 Возраст · Nex',count:'🔤 Счётчик текста · Nex',upper:'🔠 Верхний регистр · Nex',lower:'🔡 Нижний регистр · Nex',reverse:'↩️ Переворот текста · Nex',choose:'🎯 Случайный выбор · Nex',dice:'🎲 Кубики · Nex',coin:'🪙 Монетка · Nex',password:'🔐 Генератор паролей · Nex',uuid:'🆔 UUID · Nex',base64:'🔣 Base64 · Nex',color:'🎨 Цвет · Nex',roman:'🏛️ Римские числа · Nex',morse:'📡 Азбука Морзе · Nex'}[name]||'🤖 Nex')+'\n'+body}
+function nexCommandReply(name,body){return ({calc:'Калькулятор Nex',percent:'Проценты · Nex',convert:'Конвертер · Nex',sum:'Сумма · Nex',avg:'Среднее · Nex',min:'⬇ Минимум · Nex',max:'⬆ Максимум · Nex',date:'Дата · Nex',time:'Время · Nex',days:'Дни до даты · Nex',age:'Возраст · Nex',count:'Счётчик текста · Nex',upper:'Верхний регистр · Nex',lower:'Нижний регистр · Nex',reverse:'↩ Переворот текста · Nex',choose:'Случайный выбор · Nex',dice:'Кубики · Nex',coin:'Монетка · Nex',password:'Генератор паролей · Nex',uuid:'🆔 UUID · Nex',base64:'Base64 · Nex',color:'Цвет · Nex',roman:'Римские числа · Nex',morse:'Азбука Морзе · Nex'}[name]||'Nex')+'\n'+body}
 function runNexCommand(raw){const m=String(raw||'').trim().match(/^@([a-zа-я0-9]+)(?:\s+([\s\S]*))?$/i);if(!m)return null;const name=m[1].toLowerCase(),a=(m[2]||'').trim();if(!NEX_COMMANDS.some(c=>c.name===name))return null;
  try{let out='';switch(name){
- case 'help':out='Команды Nex — результат появится прямо в чате.\n\n'+NEX_COMMANDS.filter(c=>c.name!=='help').map(c=>c.syntax+' — '+c.desc).join('\n')+'\n\nДля обычного сообщения с @username неизвестная команда не перехватывается.';break;
- case 'calc':{if(!a)throw Error('Пример: @calc (2+2)*5 или @calc sqrt(81)+pi');const v=nexMath(a);out=`${a.replace(/\s+/g,' ')} = ${nexFormatNumber(v)}`;break}
- case 'percent':{let p,n;let q=a.match(/^(-?[\d.,]+)\s*%\s*(?:от|of)\s*(-?[\d.,]+)$/i);if(q){p=Number(q[1].replace(',','.'));n=Number(q[2].replace(',','.'))}else{const z=nexNumbers(a);if(z.length!==2)throw Error('Формат: @percent 15 200');[p,n]=z}out=`${nexFormatNumber(p)}% от ${nexFormatNumber(n)} = ${nexFormatNumber(n*p/100)}`;break}
- case 'convert':out=nexConvert(a);break;
- case 'sum':case 'avg':case 'min':case 'max':{const v=nexNumbers(a),r=name==='sum'?v.reduce((x,y)=>x+y,0):name==='avg'?v.reduce((x,y)=>x+y,0)/v.length:name==='min'?Math.min(...v):Math.max(...v);out=`${v.map(nexFormatNumber).join(' + ')}\n= ${nexFormatNumber(r)}`;break}
- case 'date':out=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());break;
+ case'help':out='Команды Nex — результат появится прямо в чате.\n\n'+NEX_COMMANDS.filter(c=>c.name!=='help').map(c=>c.syntax+'—'+c.desc).join('\n')+'\n\nДля обычного сообщения с @username неизвестная команда не перехватывается.';break;
+ case'calc':{if(!a)throw Error('Пример: @calc (2+2)*5 или @calc sqrt(81)+pi');const v=nexMath(a);out=`${a.replace(/\s+/g,'')} = ${nexFormatNumber(v)}`;break}
+ case'percent':{let p,n;let q=a.match(/^(-?[\d.,]+)\s*%\s*(?:от|of)\s*(-?[\d.,]+)$/i);if(q){p=Number(q[1].replace(',','.'));n=Number(q[2].replace(',','.'))}else{const z=nexNumbers(a);if(z.length!==2)throw Error('Формат: @percent 15 200');[p,n]=z}out=`${nexFormatNumber(p)}% от ${nexFormatNumber(n)} = ${nexFormatNumber(n*p/100)}`;break}
+ case'convert':out=nexConvert(a);break;
+ case'sum':case'avg':case'min':case'max':{const v=nexNumbers(a),r=name==='sum'?v.reduce((x,y)=>x+y,0):name==='avg'?v.reduce((x,y)=>x+y,0)/v.length:name==='min'?Math.min(...v):Math.max(...v);out=`${v.map(nexFormatNumber).join('+')}\n= ${nexFormatNumber(r)}`;break}
+ case'date':out=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());break;
  case 'time':out=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'}).format(new Date());break;
  case 'days':{const d=nexDateFrom(a),today=new Date();today.setHours(0,0,0,0);const n=Math.round((d-today)/86400000);out=n===0?'Это сегодня':n>0?`До ${d.toLocaleDateString('ru-RU')} осталось ${n} ${n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'дня':'дней'}`:`Дата ${d.toLocaleDateString('ru-RU')} была ${Math.abs(n)} дн. назад`;break}
  case 'age':{const d=nexDateFrom(a),now=new Date();if(d>now)throw Error('Дата рождения не может быть в будущем');let y=now.getFullYear()-d.getFullYear(),mo=now.getMonth()-d.getMonth();if(mo<0||(mo===0&&now.getDate()<d.getDate()))y--;out=`Возраст: ${y} ${y%10===1&&y%100!==11?'год':y%10>=2&&y%10<=4&&!(y%100>=12&&y%100<=14)?'года':'лет'}`;break}
@@ -6037,7 +6070,7 @@ function runNexCommand(raw){const m=String(raw||'').trim().match(/^@([a-zа-я0-
  case 'reverse':if(!a)throw Error('Формат: @reverse ваш текст');out=Array.from(a).reverse().join('');break;
  case 'choose':{const opts=a.includes('|')?a.split('|').map(x=>x.trim()).filter(Boolean):a.split(/,(?![^()]*\))/).map(x=>x.trim()).filter(Boolean);if(opts.length<2)throw Error('Формат: @choose вариант 1 | вариант 2 | вариант 3');out='Выбор: '+opts[Math.floor(Math.random()*opts.length)];break}
  case 'dice':{const q=(a||'d20').toLowerCase().match(/^(\d*)d(\d+)$/);if(!q)throw Error('Формат: @dice 2d6 или @dice d20');const count=Number(q[1]||1),sides=Number(q[2]);if(count<1||count>20||sides<2||sides>10000)throw Error('Допустимо до 20 кубиков с 2–10000 гранями');const rolls=Array.from({length:count},()=>1+Math.floor(Math.random()*sides));out=`Бросок ${count}d${sides}: ${rolls.join(', ')}\nСумма: ${rolls.reduce((x,y)=>x+y,0)}`;break}
- case 'coin':out=Math.random()<.5?'Выпал орёл 🦅':'Выпала решка 🪙';break;
+ case 'coin':out=Math.random()<.5?'Выпал орёл':'Выпала решка';break;
  case 'password':{const len=a?Number(a):16;if(!Number.isInteger(len)||len<8||len>64)throw Error('Длина пароля: от 8 до 64 символов. Пример: @password 20');const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_';const bytes=new Uint8Array(len);crypto.getRandomValues(bytes);out=Array.from(bytes,b=>chars[b%chars.length]).join('');break}
  case 'uuid':out=crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=crypto.getRandomValues(new Uint8Array(1))[0]%16;return (c==='x'?r:(r&3|8)).toString(16)});break;
  case 'base64':{const q=a.match(/^(encode|decode)\s+([\s\S]+)$/i);if(!q)throw Error('Формат: @base64 encode текст или @base64 decode Q2F0');if(q[1].toLowerCase()==='encode'){const bytes=new TextEncoder().encode(q[2]);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));out=btoa(bin)}else{const bin=atob(q[2].replace(/\s/g,'')),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));out=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}break}
@@ -6046,7 +6079,7 @@ function runNexCommand(raw){const m=String(raw||'').trim().match(/^@([a-zа-я0-
  case 'morse':if(!a)throw Error('Формат: @morse SOS');out=nexMorse(a);break;
  default:return null;
  }return nexCommandReply(name,out)
- }catch(e){return '⚠️ Команда @'+name+'\n'+(e&&e.message?e.message:'Не удалось выполнить команду')}
+ }catch(e){return 'Команда @'+name+'\n'+(e&&e.message?e.message:'Не удалось выполнить команду')}
 }
 function openNexCommands(){const groups=[['Числа и конвертация',['calc','percent','convert','sum','avg','min','max']],['Дата и время',['date','time','days','age']],['Текст',['count','upper','lower','reverse','base64','morse']],['Инструменты',['choose','dice','coin','password','uuid','color','roman']]];$('s-act').innerHTML='<h3>Команды Nex</h3><p class="sub">Нажмите на пример, чтобы вставить его в поле сообщения. После отправки Nex выполнит команду и отправит результат в этот чат.</p>'+groups.map(([title,names])=>'<div class="cmd-group">'+title+'</div><div class="cmd-list">'+names.map(n=>{const c=NEX_COMMANDS.find(x=>x.name===n);return `<button class="cmd-row" onclick="insertNexCommand('${c.syntax.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')"><span class="cmd-code">${c.syntax.split(' ')[0]}</span><span class="cmd-desc">${c.desc}</span></button>`}).join('')+'</div>').join('')+'<button class="act" onclick="closeSheet(\'act\')">Закрыть</button>';openSheet('act')}
 function insertNexCommand(value){closeSheet('act');$('inp').value=value;inpUp();$('inp').focus();const el=$('inp');el.setSelectionRange(el.value.length,el.value.length)}
@@ -6158,7 +6191,7 @@ function msgMenu(id,step){const c=cur(),m=findMsg(id);if(!c||!m)return;
  ${m.from==='out'&&m.text&&!m.file&&!m.gift&&!m.numgift&&Date.now()-m.ts<=15*60*1000?`<button class="act" onclick="editMsg('${id}')">${ic('pen')}Редактировать</button>`:''}
  ${c.kind!=='saved'?`<button class="act" onclick="fwdSaved('${id}')">${ic('fwd')}Переслать в Избранное</button>`:''}
  ${m.text?`<button class="act" onclick="copyMsg('${id}')">${ic('copy')}Копировать</button>`:''}
- ${c.uid&&c.kind===''?`<button class="act" onclick="togglePin('${id}')">📌${S.pins&&S.pins[c.uid]&&S.pins[c.uid].messageId===id?'Открепить':'Закрепить'}</button>`:''}
+ ${c.uid&&c.kind===''?`<button class="act" onclick="togglePin('${id}')">${ic('pin','sm')} ${S.pins&&S.pins[c.uid]&&S.pins[c.uid].messageId===id?'Открепить':'Закрепить'}</button>`:''}
  <button class="act" onclick="openReactionStore()">${ic('gift')}Магазин реакций</button>
  <button class="act dng" onclick="closeSheet('act');delMsg('${id}',false)">${ic('trash')}${canAll?'Удалить у меня':'Удалить'}</button>
  ${canAll?`<button class="act dng" onclick="msgMenu('${id}','all')">${ic('trash')}Удалить у всех</button>`:''}`;
@@ -6367,12 +6400,12 @@ async function openUserCard(un){try{const u=await api('/users/'+encodeURICompone
 const COLLECTION_FILTERS=[['all','Все'],['common','Обычные'],['rare','Редкие'],['epic','Эпические'],['legendary','Легендарные']];
 let collectionFilter='all';
 function collectionStats(gifts){const valid=(gifts||[]).filter(g=>GIFTS[g.k]);const types=new Set(valid.map(g=>g.k));return {total:valid.length,types:types.size,rare:valid.filter(g=>GIFTS[g.k].r==='rare').length}}
-function openGiftCollection(gifts,title){const list=(gifts||[]).filter(g=>GIFTS[g.k]).slice().sort((a,b)=>(Number(b.ts)||Number(b.num)||0)-(Number(a.ts)||Number(a.num)||0));collectionFilter='all';
- const draw=()=>{const filtered=collectionFilter==='all'?list:list.filter(g=>GIFTS[g.k].r===collectionFilter);const stats=collectionStats(list);$('s-act').innerHTML=`<div class="collection-head"><div><h3>${esc(title||'Коллекция подарков')}</h3><p class="sub">${stats.total} экземпляров · ${stats.types} вида</p></div><div class="collection-stat">🎁 <b>${stats.total}</b></div></div><div class="collection-filters">${COLLECTION_FILTERS.map(([id,label])=>`<button class="collection-filter ${collectionFilter===id?'active':''}" onclick="collectionFilter='${id}';openGiftCollectionRender()">${label}${id==='all'?' ('+stats.total+')':''}</button>`).join('')}</div>${filtered.length?`<div class="gg collection-grid">${filtered.map(g=>{const gift=GIFTS[g.k],rar=RAR[gift.r];return `<button class="gt" style="--rc:${rar[1]}" onclick="viewGift('${g.k}',${Number(g.num)||0},'${esc(g.id||'')}')">${pat()}<div class="ga">${art(g.k,'static')}</div><b>${esc(gift.n)}</b><small>#${Number(g.num)||'—'} · ${rar[0]}</small></button>`}).join('')}</div>`:'<div class="none" style="padding:20px">В этой категории пока нет подарков</div>'}<button class="act" onclick="closeSheet('act')">Закрыть</button>`;hydrateArts($('s-act'))};
+function openGiftCollection(gifts,title){const list=(gifts||[]).filter(g=>GIFTS[g.k]).slice().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(Number(b.ts)||Number(b.num)||0)-(Number(a.ts)||Number(a.num)||0));collectionFilter='all';
+ const draw=()=>{const filtered=collectionFilter==='all'?list:list.filter(g=>GIFTS[g.k].r===collectionFilter);const stats=collectionStats(list);$('s-act').innerHTML=`<div class="collection-head"><div><h3>${esc(title||'Коллекция подарков')}</h3><p class="sub">${stats.total} экземпляров · ${stats.types} вида</p></div><div class="collection-stat">${ic('gift','sm')} <b>${stats.total}</b></div></div><div class="collection-filters">${COLLECTION_FILTERS.map(([id,label])=>`<button class="collection-filter ${collectionFilter===id?'active':''}" onclick="collectionFilter='${id}';openGiftCollectionRender()">${label}${id==='all'?' ('+stats.total+')':''}</button>`).join('')}</div>${filtered.length?`<div class="gg collection-grid">${filtered.map(g=>{const gift=GIFTS[g.k],rar=RAR[gift.r];return `<button class="gt" style="--rc:${rar[1]}" onclick="viewGift('${g.k}',${Number(g.num)||0},'${esc(g.id||'')}')">${pat()}<div class="ga">${art(g.k,'static')}</div><b>${esc(gift.n)}</b><small>#${Number(g.num)||'—'} · ${rar[0]}</small></button>`}).join('')}</div>`:'<div class="none" style="padding:20px">В этой категории пока нет подарков</div>'}<button class="act" onclick="closeSheet('act')">Закрыть</button>`;hydrateArts($('s-act'))};
  window.openGiftCollectionRender=draw;draw();openSheet('act')}
 function drawUser(){const u=S.card,me=u.id===S.me.id,nums=u.numbers||[],gs=u.gifts||[],ratingCount=Number(u.ratingCount)||0,ratingAverage=Number(u.ratingAverage)||0;
- $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},84)}
- <div class="profile-title-row"><div class="profile-title-main"><h3>${esc(u.name)}${verifiedBadge(u.verified,true)}</h3><small>@${esc(u.username)}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(u.level)||1)},${Math.max(0,Number(u.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(u.level)||1)} ›</button></div>${!me&&!S.guest?`<button class="ib profile-more" onclick="toggleUserMenu()" aria-label="Дополнительно">${ic('more')}</button>`:''}</div>
+ $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'} profile-wear-theme"><div style="position:relative;width:84px;height:84px;margin:0 auto">${giftOrbitHtml(u.pinnedGifts||[])}${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},84)}</div>
+ <div class="profile-title-row"><div class="profile-title-main"><h3>${esc(u.name)}${wornBadgeHtml(u.wornGift)}${verifiedBadge(u.verified,true)}</h3><small>@${esc(u.username)}${(u.aliases&&u.aliases.length)?' · '+u.aliases.map(a=>'@'+a).join(', '):''}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(u.level)||1)},${Math.max(0,Number(u.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(u.level)||1)} ›</button></div>${!me&&!S.guest?`<button class="ib profile-more" onclick="toggleUserMenu()" aria-label="Дополнительно">${ic('more')}</button>`:''}</div>
  ${u.verified?'<small class="verified-note">Этот аккаунт подтверждён Nex</small>':''}<small>в Nex с ${new Date(u.createdAt).toLocaleDateString('ru',{month:'long',year:'numeric'})}</small>${u.statusText?`<div class="status-note">${statusMark(u.statusEmoji)}<span>${esc(u.statusText)}</span></div>`:''}
  ${!me&&!S.guest?`<div class="profile-menu" id="userProfileMenu" hidden><button class="profile-menu-item" onclick="openProfileRating()">${ic('star')}Оценить профиль</button></div>`:''}</div>
  <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn" onclick="openUserChat('${u.id}')">${ic('chat','sm')} Написать</button>${me||S.guest?'':`<button class="btn sec" onclick="giftToUser()">${ic('gift','sm')} Подарок</button>`}</div>
@@ -6405,21 +6438,85 @@ function expiryLabel(sec){const n=Number(sec)||0;return ({0:'выключено'
 async function loadChatPolicy(c){if(!c||!c.uid||c.kind||!getToken())return;try{const r=await api('/chats/settings?to='+encodeURIComponent(c.uid));S.chatPolicies[c.uid]=r.settings||{expireSeconds:0,secretMode:false}}catch(e){}}
 function openChatTimer(){const c=cur();if(!c||!c.uid||c.kind)return;const p=S.chatPolicies[c.uid]||{expireSeconds:0,secretMode:false};$('s-act').innerHTML=`<h3>Настройки приватности чата</h3><p class="sub">Настройка действует для обоих участников и новых сообщений.</p><label style="display:block;margin:12px 0 6px">Автоудаление</label><div class="frame-grid">${EXPIRY_OPTIONS.map(v=>`<button class="frame-card ${Number(p.expireSeconds)===v?'active':''}" onclick="saveChatPolicy(${v},${v===0?false:!!p.secretMode})"><b>${v===0?'Выкл.':expiryLabel(v)}</b></button>`).join('')}</div><button class="act" onclick="saveChatPolicy(${Number(p.expireSeconds)||3600},${!p.secretMode})">${p.secretMode?'Выключить':'Включить'} приватный режим</button><p class="sub" style="margin-top:8px">Важно: автоудаление не является сквозным шифрованием. Собеседник может сохранить или сфотографировать сообщение до удаления.</p><button class="act" onclick="closeSheet('act')">Закрыть</button>`;openSheet('act');closeMenus()}
 
+
+/** Custom Nex date-time picker (no native browser picker). */
+function nexDtPad(n){return String(n).padStart(2,'0')}
+function nexDtFormat(ts){
+  const d=new Date(ts);
+  return d.toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function buildNexDateTimePicker(id, initialTs, minTs){
+  const min = minTs || (Date.now()+60*1000);
+  let cur = Math.max(initialTs || min, min);
+  const d0 = new Date(cur);
+  const state = {y:d0.getFullYear(), m:d0.getMonth(), day:d0.getDate(), h:d0.getHours(), mi:Math.floor(d0.getMinutes()/5)*5};
+  const years=[], months=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+  const yNow=new Date().getFullYear();
+  for(let y=yNow;y<=yNow+5;y++) years.push(y);
+  function daysInMonth(y,m){return new Date(y,m+1,0).getDate()}
+  function commit(){
+    const dim=daysInMonth(state.y,state.m);
+    if(state.day>dim) state.day=dim;
+    const ts=new Date(state.y,state.m,state.day,state.h,state.mi,0,0).getTime();
+    const clamped=Math.max(ts,min);
+    if(clamped!==ts){
+      const d=new Date(clamped);
+      state.y=d.getFullYear();state.m=d.getMonth();state.day=d.getDate();state.h=d.getHours();state.mi=Math.floor(d.getMinutes()/5)*5;
+    }
+    const el=$(id+'_val'); if(el) el.value=String(clamped);
+    const prev=$(id+'_preview'); if(prev) prev.textContent=nexDtFormat(clamped);
+    return clamped;
+  }
+  function col(label, items, key, fmt){
+    return `<div style="flex:1;min-width:0"><div class="nex-dt-label">${label}</div><div class="nex-dt-col" id="${id}_${key}">${items.map(v=>{
+      const on = state[key]===v ? ' on' : '';
+      const t = fmt ? fmt(v) : v;
+      return `<button type="button" class="${on.trim()}" data-v="${v}" onclick="nexDtPick('${id}','${key}',${v})">${t}</button>`;
+    }).join('')}</div></div>`;
+  }
+  window.__nexDt = window.__nexDt || {};
+  window.__nexDt[id] = { state, min, commit, render(){
+    const root = $(id+'_root'); if(!root) return;
+    const dim = daysInMonth(state.y, state.m);
+    const days = Array.from({length:dim},(_,i)=>i+1);
+    const hours = Array.from({length:24},(_,i)=>i);
+    const mins = Array.from({length:12},(_,i)=>i*5);
+    root.innerHTML = `<div class="nex-dt-preview" id="${id}_preview">${nexDtFormat(commit())}</div>
+      <div class="nex-dt-row">${col('Год',years,'y')}${col('Мес',months.map((_,i)=>i),'m',v=>months[v])}${col('День',days,'day')}</div>
+      <div class="nex-dt-row">${col('Час',hours,'h',v=>nexDtPad(v))}${col('Мин',mins,'mi',v=>nexDtPad(v))}</div>
+      <input type="hidden" id="${id}_val" value="${commit()}">`;
+    // scroll selected into view
+    ['y','m','day','h','mi'].forEach(k=>{
+      const box=$(id+'_'+k); if(!box)return;
+      const on=box.querySelector('button.on'); if(on) on.scrollIntoView({block:'center',behavior:'instant'});
+    });
+  }};
+  setTimeout(()=>{ if(window.__nexDt[id]) window.__nexDt[id].render(); }, 30);
+  return `<div class="nex-dt" id="${id}_root"><div class="nex-dt-preview">…</div></div>`;
+}
+function nexDtPick(id, key, val){
+  const p=window.__nexDt&&window.__nexDt[id]; if(!p)return;
+  p.state[key]=val; p.render();
+}
+function nexDtGet(id){
+  const el=$(id+'_val');
+  return el ? Number(el.value) : 0;
+}
+
+
 function openTimeFlask(){
   const c=cur();
   if(!c||!c.uid||c.kind){toast('Колба времени доступна только в личных чатах');closeMenus();return}
   closeMenus();
-  const min = new Date(Date.now()+5*60*1000);
-  const pad = n => String(n).padStart(2,'0');
-  const local = `${min.getFullYear()}-${pad(min.getMonth()+1)}-${pad(min.getDate())}T${pad(min.getHours())}:${pad(min.getMinutes())}`;
+  const minTs = Date.now()+5*60*1000;
   $('s-act').innerHTML=`<h3>Колба времени</h3>
   <p class="sub">Сообщение будет закрыто до выбранной даты. Получатель увидит колбу и сможет открыть её только после этого момента.</p>
   <div class="flask-menu">
-    <div style="text-align:center;font-size:48px;line-height:1;margin:6px 0">🧪</div>
+    <div style="text-align:center;line-height:1;margin:10px 0;color:var(--acc)">${ic('flask','lg')}</div>
     <label>Сообщение внутри</label>
     <textarea id="flaskText" placeholder="Напишите то, что откроется позже..." maxlength="2000"></textarea>
     <label>Открыть после</label>
-    <input type="datetime-local" id="flaskWhen" value="${local}" min="${local}">
+    ${buildNexDateTimePicker('flaskWhen', minTs, minTs)}
     <button class="btn" onclick="sendTimeFlask()">Отправить колбу</button>
     <button class="act" onclick="closeSheet('act')">Отмена</button>
   </div>`;
@@ -6429,13 +6526,11 @@ async function sendTimeFlask(){
   const c=cur();
   if(!c||!c.uid)return;
   const text=($('flaskText')&&$('flaskText').value||'').trim();
-  const whenStr=$('flaskWhen')&&$('flaskWhen').value;
+  const unlockAt=nexDtGet('flaskWhen');
   if(!text)return toast('Напишите сообщение для колбы');
-  if(!whenStr)return toast('Выберите дату открытия');
-  const unlockAt=new Date(whenStr).getTime();
   if(!Number.isFinite(unlockAt)||unlockAt<Date.now()+60*1000)return toast('Дата должна быть хотя бы через минуту');
   try{
-    await api('/messages',{method:'POST',body:JSON.stringify({to:c.uid,text:'🧪 Колба времени',flask:{text,unlockAt}})});
+    await api('/messages',{method:'POST',body:JSON.stringify({to:c.uid,text:'Колба времени',flask:{text,unlockAt}})});
     closeSheet('act');
     toast('Колба времени отправлена');
   }catch(e){toast(errMsg(e))}
@@ -6446,9 +6541,9 @@ function flaskHtml(m,out,meta){
   const locked=unlockAt>Date.now() && !(out && f.preview);
   const when=unlockAt?new Date(unlockAt).toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
   if(locked){
-    return `<div class="flask-card locked" data-mid="${m.id}"><div class="flask-art">🧪</div><b style="display:block;text-align:center">Колба времени</b><div class="flask-meta">Откроется ${esc(when)}</div><div class="flask-body" style="margin-top:8px;padding:10px;border-radius:10px;background:#ffffff10;filter:blur(6px);user-select:none">••••••••••••</div>${meta}</div>${reactionHtml(m)}`;
+    return `<div class="flask-card locked" data-mid="${m.id}"><div class="flask-art">${ic('flask')}</div><b style="display:block;text-align:center">Колба времени</b><div class="flask-meta">Откроется ${esc(when)}</div><div class="flask-body" style="margin-top:8px;padding:10px;border-radius:10px;background:#ffffff10;filter:blur(6px);user-select:none">••••••••••••</div>${meta}</div>${reactionHtml(m)}`;
   }
-  return `<div class="flask-card" data-mid="${m.id}"><div class="flask-art">🧪</div><b style="display:block;text-align:center">Колба времени</b><div class="flask-meta">${out?'Вы отправили':'Вам отправили'} · открыта ${esc(when)}</div><div style="margin-top:8px;padding:10px;border-radius:10px;background:#ffffff12;white-space:pre-wrap">${esc(f.text||'')}</div>${meta}</div>${reactionHtml(m)}`;
+  return `<div class="flask-card" data-mid="${m.id}"><div class="flask-art">${ic('flask')}</div><b style="display:block;text-align:center">Колба времени</b><div class="flask-meta">${out?'Вы отправили':'Вам отправили'} · открыта ${esc(when)}</div><div style="margin-top:8px;padding:10px;border-radius:10px;background:#ffffff12;white-space:pre-wrap">${esc(f.text||'')}</div>${meta}</div>${reactionHtml(m)}`;
 }
 
 async function saveChatPolicy(expireSeconds,secretMode){const c=cur();if(!c||!c.uid)return;if(secretMode&&!expireSeconds)expireSeconds=3600;try{const r=await api('/chats/settings',{method:'POST',body:JSON.stringify({to:c.uid,expireSeconds,secretMode})});S.chatPolicies[c.uid]=r.settings;closeSheet('act');head();toast('Настройки приватности сохранены')}catch(e){toast(errMsg(e))}}
@@ -6568,7 +6663,11 @@ function viewGift(k,num,itemId){
  const g=GIFTS[k];if(!g)return;const R=RAR[g.r];
  const mine=itemId?(S.mine||[]).find(x=>x&&x.id===itemId):null;
  const isHidden=!!(mine&&mine.hidden);
- const hideBtn=itemId?`<button class="btn sec" style="margin-top:8px" onclick="toggleGiftHidden('${String(itemId).replace(/'/g,"\\'")}');">${isHidden?'👁 Показать в профиле':'👁‍🗨 Скрыть из профиля'}</button>`:'';
+ const isPinned=!!(mine&&mine.pinned);
+ const isWorn=!!(mine&&mine.worn);
+ const hideBtn=itemId?`<button class="btn sec" style="margin-top:8px" onclick="toggleGiftHidden('${String(itemId).replace(/'/g,"\\'")}');">${isHidden?ic('eye','sm')+' Показать в профиле':ic('eye-off','sm')+' Скрыть из профиля'}</button>
+ <button class="btn sec" style="margin-top:8px" onclick="toggleGiftPinned('${String(itemId).replace(/'/g,"\\'")}');">${isPinned?ic('pin','sm')+' Открепить':ic('pin','sm')+' Закрепить'}</button>
+ <button class="btn sec" style="margin-top:8px" onclick="toggleGiftWorn('${String(itemId).replace(/'/g,"\\'")}');">${isWorn?ic('sparkles','sm')+' Снять':ic('sparkles','sm')+' Носить'}</button>`:'';
  $('s-view').innerHTML=`<div class="vbg" style="--rc:${R[1]}">${pat()}<div class="vart" onclick="this.classList.remove('bounce');void this.offsetWidth;this.classList.add('bounce');burst(this)">${art(k,'live')}</div></div>
  <h3>${g.n} #${num}</h3><p class="sub">№ ${num.toLocaleString('ru')} в коллекции «${esc(g.n)}» · лимит ${g.s.toLocaleString('ru')}</p>
  <div class="prop"><span>Редкость</span><span style="color:${R[1]}">${R[0]}</span></div>
@@ -6581,6 +6680,38 @@ function viewGift(k,num,itemId){
  <button class="btn sec" style="margin-top:8px" onclick="closeSheet('view')">Закрыть</button>`;
  openSheet('view');hydrateArts($('s-view'));setTimeout(()=>burst(document.querySelector('.vart')),280);
 }
+
+async function toggleGiftPinned(itemId){
+  if(!itemId)return;
+  const mine=(S.mine||[]).find(x=>x&&x.id===itemId);
+  const next=!((mine&&mine.pinned));
+  try{
+    const r=await api('/gifts/pin',{method:'POST',body:JSON.stringify({id:itemId,pinned:next})});
+    if(r.gifts){S.mine=r.gifts;persistGiftIds(S.me.id,S.mine)}
+    else if(mine){mine.pinned=next}
+    if(r.pinnedGifts) S.me.pinnedGifts=r.pinnedGifts;
+    toast(next?'Подарок закреплён':'Подарок откреплён');
+    closeSheet('view');
+    if(typeof window.openGiftCollectionRender==='function')try{window.openGiftCollectionRender()}catch(e){}
+    renderProfile();
+  }catch(e){toast(errMsg(e))}
+}
+async function toggleGiftWorn(itemId){
+  if(!itemId)return;
+  const mine=(S.mine||[]).find(x=>x&&x.id===itemId);
+  const next=!((mine&&mine.worn));
+  try{
+    const r=await api('/gifts/wear',{method:'POST',body:JSON.stringify({id:next?itemId:null})});
+    if(r.gifts){S.mine=r.gifts;persistGiftIds(S.me.id,S.mine)}
+    if(r.wornGift!==undefined) S.me.wornGift=r.wornGift;
+    if(r.profileTheme) S.me.profileTheme=r.profileTheme;
+    toast(next?'Теперь носите этот подарок':'Подарок снят');
+    closeSheet('view');
+    renderProfile();
+    refreshPage();
+  }catch(e){toast(errMsg(e))}
+}
+
 async function toggleGiftHidden(itemId){
  if(!itemId)return;
  const mine=(S.mine||[]).find(x=>x&&x.id===itemId);
@@ -6713,6 +6844,47 @@ async function giftFrame(id, username){
     toast(e.message==='frame_owned'?'У получателя уже есть эта рамка':e.message==='insufficient_funds'?'Недостаточно NC':e.message==='recipient_not_found'?'Получатель не найден':errMsg(e));
   }
 }
+
+function giftOrbitHtml(pinned){
+  const pins=(pinned||[]).slice(0,5);
+  if(!pins.length) return '';
+  const n=pins.length;
+  return '<div class="pin-orbit">'+pins.map((g,i)=>{
+    const ang=(i/n)*Math.PI*2 - Math.PI/2;
+    const x=50+Math.cos(ang)*48;
+    const y=50+Math.sin(ang)*48;
+    return '<div class="pin-gift" style="left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);animation-delay:'+(i*0.4)+'s">'+art(g.k,'static')+'</div>';
+  }).join('')+'</div>';
+}
+function wornBadgeHtml(worn){
+  if(!worn||!worn.k||!GIFTS[worn.k]) return '';
+  return '<span class="worn-badge" title="'+esc(GIFTS[worn.k].n)+'">'+art(worn.k,'static')+'</span>';
+}
+function openAliasManager(){
+  api('/aliases').then(r=>{
+    S.aliasInfo=r;
+    const list=(r.aliases||[]).map(a=>'<div class="alias-row"><b>@'+esc(a)+'</b><button class="btn sec" style="width:auto;padding:6px 10px" onclick="releaseAlias(\''+esc(a)+'\')">Удалить</button></div>').join('')||'<div class="none" style="padding:8px">Дополнительных юзернеймов пока нет</div>';
+    const canClaim=(r.slots||0)>(r.aliases||[]).length;
+    const canBuy=r.canBuySlot!==false && (r.slots||0)<(r.max||4);
+    $('s-act').innerHTML='<h3>NFT-юзернеймы</h3><p class="sub">Основной: <b>@'+esc(r.primary||S.me.user)+'</b>. До 5 имён. Доп. слот — '+(r.slotPrice||50)+' NC. Поиск по любому имени ведёт на ваш профиль.</p><div class="alias-list">'+list+'</div><div class="prop"><span>Слоты</span><span>'+(r.aliases||[]).length+' / '+(r.slots||0)+'</span></div>'+(canClaim?'<input class="field" id="aliasNew" placeholder="новый_юзернейм" maxlength="24" style="margin:8px 0"><button class="btn" onclick="claimAlias()">Занять юзернейм</button>':'')+(canBuy?'<button class="btn sec" style="margin-top:8px" onclick="buyAliasSlot()">Купить слот за '+(r.slotPrice||50)+' NC</button>':'')+'<button class="act" onclick="closeSheet(\'act\')">Закрыть</button>';
+    openSheet('act');
+  }).catch(e=>toast(errMsg(e)));
+}
+async function buyAliasSlot(){
+  try{const r=await api('/aliases/buy-slot',{method:'POST',body:'{}'});S.balance=r.balance;S.me.aliasSlots=r.slots;toast('Слот куплен');openAliasManager();}
+  catch(e){toast(e.message==='insufficient_funds'?'Недостаточно NC':e.message==='max_slots'?'Максимум слотов':errMsg(e))}
+}
+async function claimAlias(){
+  const name=($('aliasNew')&&$('aliasNew').value||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  if(!name||name.length<3)return toast('Минимум 3 символа (a-z, 0-9, _)');
+  try{await api('/aliases/claim',{method:'POST',body:JSON.stringify({username:name})});toast('Юзернейм @'+name+' занят');openAliasManager();refreshMe();}
+  catch(e){toast(e.message==='username_taken'?'Уже занято':e.message==='no_free_slot'?'Нет свободного слота':errMsg(e))}
+}
+async function releaseAlias(name){
+  try{await api('/aliases/release',{method:'POST',body:JSON.stringify({username:name})});toast('Юзернейм освобождён');openAliasManager();refreshMe();}
+  catch(e){toast(errMsg(e))}
+}
+
 function openProfile(){closeSheet('drawer');renderProfile();$('profile').classList.add('on');if(mob())history.pushState({p:1,c:history.state&&history.state.c},'')}
 function openSettings(){closeSheet('drawer');renderSettings();$('profile').classList.add('on');if(mob())history.pushState({p:1,c:history.state&&history.state.c},'')}
 function closeProfile(){if(history.state&&history.state.p)history.back();else $('profile').classList.remove('on')}
@@ -6735,7 +6907,7 @@ async function saveProfile(){
 }
 function renderProfile(){S.page='p';const m=S.me;
  $('profile').innerHTML=`<div class="pbar"><button class="ib" onclick="closeProfile()" aria-label="Назад">${ic('back')}</button><h2>Профиль</h2></div>
- <div class="ph profile-theme-${m.profileTheme||'blue'}"><div class="av-edit${S.avBusy?' busy':''}" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}<span class="av-cam">${ic('camera')}</span></div><h1>${esc(m.name)}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)} · ${S.guest?'Гость':'в сети'}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
+ <div class="ph profile-theme-${m.profileTheme||'blue'} profile-wear-theme"><div class="av-edit${S.avBusy?' busy':''}" style="position:relative" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${giftOrbitHtml(m.pinnedGifts||(S.mine||[]).filter(g=>g&&g.pinned).slice(0,5))}${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}<span class="av-cam">${ic('camera')}</span></div><h1>${esc(m.name)}${wornBadgeHtml(m.wornGift||(S.mine||[]).find(g=>g&&g.worn))}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)}${(m.aliases&&m.aliases.length)?' · +'+m.aliases.length+' юз.':''} · ${S.guest?'Гость':'в сети'}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
  <div class="card"><h4>Аккаунт</h4>
   <div class="ln">${ic('user')}<div style="flex:1"><b>Имя</b><input class="field" id="edName" value="${esc(m.name)}" maxlength="32" style="margin-top:6px;padding:10px 12px"></div></div>
   <div class="ln">${ic('at')}<div style="flex:1"><b>Имя пользователя</b><input class="field" id="edUser" value="${esc(m.user)}" maxlength="24" style="margin-top:6px;padding:10px 12px" placeholder="username"><small style="display:block;margin-top:4px">@username · только латиница, цифры и _</small></div></div>
@@ -6753,6 +6925,10 @@ function renderProfile(){S.page='p';const m=S.me;
  <div class="card profile-own-rating"><h4>Оценка профиля</h4><div class="profile-rating"><div class="profile-rating-row"><b class="profile-rating-title">Общий рейтинг</b><span class="profile-rating-score">${Number(m.ratingCount)>0?Number(m.ratingAverage||0).toFixed(1):'—'} ${ic('star')}</span></div><small>${Number(m.ratingCount)>0?`На основании ${Number(m.ratingCount)} оценок`:'Пока нет оценок'}</small></div></div>
  <div class="card"><h4>Коллекция подарков <span style="color:var(--sub);font-weight:400">${collectionStats(S.mine).total}</span></h4>
   ${S.mine.length?`<p class="sub">Собрано ${collectionStats(S.mine).types} ${collectionStats(S.mine).types===1?'вида':'видов'} подарков · ${collectionStats(S.mine).rare} редких</p><button class="btn sec" style="width:100%" onclick="openGiftCollection(S.mine,'Моя коллекция')">Открыть коллекцию</button>`:'<div class="ln"><div><small>Подарков пока нет</small></div></div>'}
+ </div>
+ <div class="card"><h4>NFT-юзернеймы</h4>
+  <p class="sub">До 5 имён на аккаунт. Доп. слот — 50 NC.</p>
+  <button class="btn sec" style="width:100%" onclick="openAliasManager()">Управление юзернеймами</button>
  </div>
  <div class="card"><button class="di" style="color:var(--err)" onclick="logout()">${ic('out')}Выйти из аккаунта</button></div>`;hydrateArts($('profile'))}
 function renderSettings(){S.page='s';const m=S.me;
