@@ -337,27 +337,28 @@ button:active,.di:active,.ci:active{transform:scale(.985)}
 .frame-gcard{margin:12px auto;width:210px;border-radius:18px;padding:18px 14px 14px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 28%,#2aabee40,#0f1620 78%);border:1px solid #2aabee44}
 .frame-gcard .frame-preview{width:88px;height:88px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:700;background:#1a2836}
 /* Pinned gifts orbiting avatar */
-.pin-orbit-wrap{position:relative;width:150px;height:150px;margin:8px auto 10px;display:flex;align-items:center;justify-content:center;overflow:visible}
-.pin-orbit-wrap.sm{width:130px;height:130px}
-.pin-orbit-wrap .av-edit{position:relative;z-index:4;width:96px;height:96px;flex:0 0 96px}
+.pin-orbit-wrap{position:relative;width:168px;height:168px;margin:6px auto 8px;display:flex;align-items:center;justify-content:center;overflow:visible}
+.pin-orbit-wrap.sm{width:148px;height:148px}
+.pin-orbit-wrap .av-edit{position:relative;z-index:5;width:96px;height:96px;flex:0 0 96px;border-radius:50%}
 .pin-orbit-wrap.sm .av-edit{width:84px;height:84px;flex:0 0 84px}
 .pin-orbit-wrap .av{width:100%!important;height:100%!important}
-.pin-orbit-wrap > .av-cam{position:absolute;right:8px;bottom:8px;z-index:6;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;border:3px solid var(--panel);pointer-events:auto;cursor:pointer}
+.pin-orbit-wrap > .av-cam{position:absolute;right:10px;bottom:10px;z-index:7;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;border:3px solid var(--panel);pointer-events:auto;cursor:pointer}
 .pin-orbit-wrap > .av-cam .i{width:18px;height:18px}
-.pin-orbit{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:3}
-.pin-orbit .pin-gift{position:absolute;width:52px;height:52px;margin:0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 40% 30%,#ffffff28,#00000066);border:1px solid #ffffff30;box-shadow:0 4px 16px #000a;animation:pin-orbit-spin 14s linear infinite;left:0;top:0}
-.pin-orbit-wrap.sm .pin-gift{width:46px;height:46px}
+.pin-orbit{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:2}
+.pin-orbit .pin-gift{position:absolute;left:0;top:0;width:48px;height:48px;margin-left:-24px;margin-top:-24px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 40% 30%,#ffffff28,#00000066);border:1px solid #ffffff30;box-shadow:0 4px 16px #000a;animation:pin-orbit-spin 14s linear infinite;transform-origin:center center}
+.pin-orbit-wrap.sm .pin-gift{width:42px;height:42px;margin-left:-21px;margin-top:-21px}
 .pin-orbit .pin-gift img,.pin-orbit .pin-gift canvas{width:100%;height:100%;object-fit:contain;display:block}
-@keyframes pin-orbit-spin{from{transform:rotate(0deg) translateX(var(--orbit-r,62px)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--orbit-r,62px)) rotate(-360deg)}}
+/* radius > half avatar so path goes around, not through */
+@keyframes pin-orbit-spin{from{transform:rotate(0deg) translateX(var(--orbit-r,78px)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--orbit-r,78px)) rotate(-360deg)}}
 .worn-badge{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:8px;vertical-align:-7px;border-radius:10px;overflow:hidden;background:#ffffff16;border:1px solid #ffffff28;box-shadow:0 2px 10px #0006}
 .worn-badge img,.worn-badge canvas{width:100%;height:100%;object-fit:contain;display:block}
-/* NFT wear color only on avatar stage, not whole profile */
-.avatar-wear-stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 28px 14px;border-radius:24px;margin:0 auto 6px;max-width:220px;isolation:isolate}
-.avatar-wear-stage.has-wear{background:linear-gradient(160deg,color-mix(in srgb,var(--wear-c,#2aabee) 48%,#15202c),color-mix(in srgb,var(--wear-c,#2aabee) 12%,#0e141c) 70%)}
-.avatar-wear-stage.has-wear::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:.45;background-image:radial-gradient(circle at 22% 24%,color-mix(in srgb,var(--wear-c,#2aabee) 60%,transparent) 0 2.5px,transparent 3px),radial-gradient(circle at 78% 55%,color-mix(in srgb,var(--wear-c,#2aabee) 35%,transparent) 0 2px,transparent 3px),repeating-linear-gradient(125deg,color-mix(in srgb,var(--wear-c,#2aabee) 14%,transparent) 0 9px,transparent 9px 20px);background-size:28px 28px,36px 36px,auto}
-.avatar-wear-stage>*{position:relative;z-index:1}
-.ph.profile-wear-active,.uh.profile-wear-active{background:var(--panel)!important}
-.ph.profile-wear-active::before,.uh.profile-wear-active::before{display:none!important}
+/* Full profile header band — not a small square */
+.ph.has-wear,.uh.has-wear{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wear-c,#2aabee) 48%,#15202c),color-mix(in srgb,var(--wear-c,#2aabee) 14%,#0e141c) 78%)!important}
+.ph.has-wear::before,.uh.has-wear::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.42;background-image:radial-gradient(circle at 18% 28%,color-mix(in srgb,var(--wear-c,#2aabee) 55%,transparent) 0 2.5px,transparent 3px),radial-gradient(circle at 82% 42%,color-mix(in srgb,var(--wear-c,#2aabee) 32%,transparent) 0 2px,transparent 3px),repeating-linear-gradient(125deg,color-mix(in srgb,var(--wear-c,#2aabee) 12%,transparent) 0 10px,transparent 10px 22px);background-size:30px 30px,38px 38px,auto}
+.ph.has-wear>*,.uh.has-wear>*{position:relative;z-index:1}
+.avatar-wear-stage{display:contents}
+.profile-aliases{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.35;max-width:280px}
+.profile-aliases b{color:var(--txt);font-weight:600}
 
 .alias-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .alias-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
@@ -5591,7 +5592,7 @@ function rememberGiftItem(item){
 }
 function applyUser(u){
   if(!u)return;
-  S.me={name:u.name||S.me.name,user:u.username||S.me.user,email:u.email||S.me.email,id:u.id,guest:!!u.guest,exp:u.exp||0,passwordSet:!!u.passwordSet,avatar:u.avatar_url||'',verified:!!u.verified,privacy:u.privacy||{showLastSeen:true,showReadReceipts:true},profileTheme:u.profileTheme||'blue',profileFrame:u.profileFrame||'none',ownedFrames:Array.isArray(u.ownedFrames)?u.ownedFrames:['none'],statusText:u.statusText||'',statusEmoji:u.statusEmoji||'',notificationSettings:u.notificationSettings||{enabled:false,preview:true,quietStart:'',quietEnd:''},reactionPacks:Array.isArray(u.reactionPacks)?u.reactionPacks:['classic'],level:Math.max(1,Number(u.level)||1),spentNC:Math.max(0,Number(u.spentNC)||0),ratingAverage:Math.max(0,Number(u.ratingAverage)||0),ratingCount:Math.max(0,Number(u.ratingCount)||0)};
+  S.me={name:u.name||S.me.name,user:u.username||S.me.user,email:u.email||S.me.email,id:u.id,guest:!!u.guest,exp:u.exp||0,passwordSet:!!u.passwordSet,avatar:u.avatar_url||'',verified:!!u.verified,privacy:u.privacy||{showLastSeen:true,showReadReceipts:true},profileTheme:u.profileTheme||'blue',profileFrame:u.profileFrame||'none',ownedFrames:Array.isArray(u.ownedFrames)?u.ownedFrames:['none'],statusText:u.statusText||'',statusEmoji:u.statusEmoji||'',notificationSettings:u.notificationSettings||{enabled:false,preview:true,quietStart:'',quietEnd:''},reactionPacks:Array.isArray(u.reactionPacks)?u.reactionPacks:['classic'],level:Math.max(1,Number(u.level)||1),spentNC:Math.max(0,Number(u.spentNC)||0),ratingAverage:Math.max(0,Number(u.ratingAverage)||0),ratingCount:Math.max(0,Number(u.ratingCount)||0),aliases:Array.isArray(u.aliases)?u.aliases:[],aliasSlots:Math.max(0,Number(u.aliasSlots)||0),wornGift:u.wornGift||null,pinnedGifts:Array.isArray(u.pinnedGifts)?u.pinnedGifts:[]};
   if(typeof u.balance==='number')S.balance=u.balance;
   if(u.numbers)S.nums=u.numbers.map(n=>({num:n.display,raw:n.number,main:!!n.main}));
   if(u.gifts){
@@ -5600,9 +5601,26 @@ function applyUser(u){
     S.mine=u.gifts.map(g=>{
       const key=g.k+':'+g.num;
       const old=prev.get(key)||{};
-      return {id:g.id||old.id||cached[key]||'',k:g.k,num:g.num,from:g.from||old.from||'',ts:g.ts||old.ts||null};
+      return {
+        id:g.id||old.id||cached[key]||'',
+        k:g.k,num:g.num,
+        from:g.from||old.from||'',
+        ts:g.ts||old.ts||null,
+        hidden:!!g.hidden,
+        pinned:!!g.pinned,
+        worn:!!g.worn
+      };
     });
     persistGiftIds(u.id,S.mine);
+    // Always derive worn/pinned from inventory so profile works after reload
+    const worn=S.mine.find(g=>g&&g.worn);
+    S.me.wornGift=worn?{id:worn.id,k:worn.k,num:worn.num}:(u.wornGift||null);
+    S.me.pinnedGifts=S.mine.filter(g=>g&&g.pinned&&!g.hidden).slice(0,5).map(g=>({id:g.id,k:g.k,num:g.num}));
+  } else if(u.wornGift!==undefined){
+    S.me.wornGift=u.wornGift;
+  }
+  if(Array.isArray(u.pinnedGifts)&&u.pinnedGifts.length&&!(S.me.pinnedGifts&&S.me.pinnedGifts.length)){
+    S.me.pinnedGifts=u.pinnedGifts.slice(0,5);
   }
 }
 async function refreshMe(){try{applyUser(await api('/me'));refreshPage()}catch(e){}}
@@ -6434,8 +6452,8 @@ function openGiftCollection(gifts,title){const list=(gifts||[]).filter(g=>GIFTS[
  window.openGiftCollectionRender=draw;draw();openSheet('act')}
 function drawUser(){const u=S.card,me=u.id===S.me.id,nums=u.numbers||[],gs=u.gifts||[],ratingCount=Number(u.ratingCount)||0,ratingAverage=Number(u.ratingAverage)||0;
  const _worn=u.wornGift||null,_wa=wearThemeAttrs(_worn);
- $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}"><div class="avatar-wear-stage${_worn?' has-wear':''}" style="${_wa.style}"><div class="pin-orbit-wrap sm">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},84)}${giftOrbitHtml(u.pinnedGifts||[],'sm')}</div></div>
- <div class="profile-title-row"><div class="profile-title-main"><h3>${esc(u.name)}${wornBadgeHtml(u.wornGift)}${verifiedBadge(u.verified,true)}</h3><small>@${esc(u.username)}${(u.aliases&&u.aliases.length)?' · '+u.aliases.map(a=>'@'+a).join(', '):''}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(u.level)||1)},${Math.max(0,Number(u.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(u.level)||1)} ›</button></div>${!me&&!S.guest?`<button class="ib profile-more" onclick="toggleUserMenu()" aria-label="Дополнительно">${ic('more')}</button>`:''}</div>
+ $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}${_worn?' has-wear':''}" style="${_wa.style}"><div class="pin-orbit-wrap sm">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},84)}${giftOrbitHtml(u.pinnedGifts||[],'sm')}</div>
+ <div class="profile-title-row"><div class="profile-title-main"><h3>${esc(u.name)}${wornBadgeHtml(u.wornGift)}${verifiedBadge(u.verified,true)}</h3><small>@${esc(u.username)}</small>${(u.aliases&&u.aliases.length)?`<span class="profile-aliases">а также ${u.aliases.map(a=>'@'+esc(a)).join(', ')}</span>`:''}<button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(u.level)||1)},${Math.max(0,Number(u.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(u.level)||1)} ›</button></div>${!me&&!S.guest?`<button class="ib profile-more" onclick="toggleUserMenu()" aria-label="Дополнительно">${ic('more')}</button>`:''}</div>
  ${u.verified?'<small class="verified-note">Этот аккаунт подтверждён Nex</small>':''}<small>в Nex с ${new Date(u.createdAt).toLocaleDateString('ru',{month:'long',year:'numeric'})}</small>${u.statusText?`<div class="status-note">${statusMark(u.statusEmoji)}<span>${esc(u.statusText)}</span></div>`:''}
  ${!me&&!S.guest?`<div class="profile-menu" id="userProfileMenu" hidden><button class="profile-menu-item" onclick="openProfileRating()">${ic('star')}Оценить профиль</button></div>`:''}</div>
  <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn" onclick="openUserChat('${u.id}')">${ic('chat','sm')} Написать</button>${me||S.guest?'':`<button class="btn sec" onclick="giftToUser()">${ic('gift','sm')} Подарок</button>`}</div>
@@ -6879,7 +6897,7 @@ function giftOrbitHtml(pinned, size){
   const pins=(pinned||[]).filter(g=>g&&g.k&&GIFTS[g.k]).slice(0,5);
   if(!pins.length) return '';
   const n=pins.length;
-  const r = size === 'sm' ? 56 : 64;
+  const r = size === 'sm' ? 70 : 78;
   return '<div class="pin-orbit">'+pins.map((g,i)=>{
     const delay = -(i / Math.max(n,1)) * 14;
     return '<div class="pin-gift" style="--orbit-r:'+r+'px;animation-delay:'+delay+'s">'+art(g.k,'static')+'</div>';
@@ -6951,7 +6969,7 @@ async function saveProfile(){
 }
 function renderProfile(){S.page='p';const m=S.me;
  $('profile').innerHTML=`<div class="pbar"><button class="ib" onclick="closeProfile()" aria-label="Назад">${ic('back')}</button><h2>Профиль</h2></div>
- <div class="ph profile-theme-${m.profileTheme||'blue'}"><div class="avatar-wear-stage${resolveWornGift()?' has-wear':''}" style="${wearThemeAttrs(resolveWornGift()).style}"><div class="pin-orbit-wrap"><div class="av-edit${S.avBusy?' busy':''}" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}</div><button type="button" class="av-cam" onclick="event.stopPropagation();pickAvatar()" aria-label="Изменить фото">${ic('camera')}</button>${giftOrbitHtml(resolvePinnedGifts())}</div></div><h1>${esc(m.name)}${wornBadgeHtml(resolveWornGift())}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)}${(m.aliases&&m.aliases.length)?' · +'+m.aliases.length+' юз.':''} · ${S.guest?'Гость':'в сети'}</small><button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
+ <div class="ph profile-theme-${m.profileTheme||'blue'}${resolveWornGift()?' has-wear':''}" style="${wearThemeAttrs(resolveWornGift()).style}"><div class="pin-orbit-wrap"><div class="av-edit${S.avBusy?' busy':''}" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}</div><button type="button" class="av-cam" onclick="event.stopPropagation();pickAvatar()" aria-label="Изменить фото">${ic('camera')}</button>${giftOrbitHtml(resolvePinnedGifts())}</div><h1>${esc(m.name)}${wornBadgeHtml(resolveWornGift())}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)} · ${S.guest?'Гость':'в сети'}</small>${(m.aliases&&m.aliases.length)?`<span class="profile-aliases">а также ${m.aliases.map(a=>'@'+esc(a)).join(', ')}</span>`:''}<button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
  <div class="card"><h4>Аккаунт</h4>
   <div class="ln">${ic('user')}<div style="flex:1"><b>Имя</b><input class="field" id="edName" value="${esc(m.name)}" maxlength="32" style="margin-top:6px;padding:10px 12px"></div></div>
   <div class="ln">${ic('at')}<div style="flex:1"><b>Имя пользователя</b><input class="field" id="edUser" value="${esc(m.user)}" maxlength="24" style="margin-top:6px;padding:10px 12px" placeholder="username"><small style="display:block;margin-top:4px">@username · только латиница, цифры и _</small></div></div>
