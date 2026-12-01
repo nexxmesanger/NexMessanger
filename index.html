@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1621">
 <title>Nex</title>
-<style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=mAZW10tSn46Wn-Wb2aIsCHLxe3Kncb5AEHSsDRr0BdSc7N86ZM4AZ6QgzfbGAZFCzsNMAl7aoXAcKkWGFYM0pO1l7qXHC-d5U-_PImFQmR335kKDDDlOSZF13YxUDKLTJfHkKzgMa8Ozj4uvBPNRudJ7zKU8TWfCEMKkBXLyozh-hHJlHLmkxld1jbePVzI8Bd50CyGKR4JwXqyy0_Ep7z-6thpYe-hGTvcyIcaOUOU4RPfhre9g3Qq9HXcx1sOOUKPZCQCtcY6DnjpBi9qNp-FSPtyvZkEvO45w8CxRx3Cc7KDolJ-IwP5GhRlB-wypfstB9F91wlMBiIXcI1czBA" charset="UTF-8"></script><style>
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
@@ -97,7 +97,7 @@ input,textarea{font:inherit;color:inherit;outline:0;border:0;background:none}
 /* Nex polish */
 button,.ci,.di,.ln,.gt,.nl,.bub,.card,.field,.ib{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,opacity .22s ease}
 button:active,.di:active,.ci:active{transform:scale(.985)}
-.sheet,.drawer,.page,.main,.wrap{will-change:transform,opacity}
+
 .nl{border-radius:12px;padding:10px 8px;margin:3px 0}.nl:hover{background:var(--hover)}
 .inv-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 .inv-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);animation:pop .24s ease both}
@@ -315,11 +315,11 @@ button:active,.di:active,.ci:active{transform:scale(.985)}
 .swipe-hint{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:#fff;background:var(--btn);padding:6px 10px;border-radius:14px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:5;box-shadow:0 4px 14px #0006}
 .swipe-hint[data-dir="left"]{right:12px;left:auto}
 .swipe-hint[data-dir="right"]{left:12px;right:auto}
-[data-mid]{position:relative;will-change:transform;touch-action:pan-y}
+[data-mid]{position:relative;touch-action:pan-y}
 .row[data-mid],.gcard[data-mid],.flask-card[data-mid]{touch-action:pan-y}
 .flask-card{background:linear-gradient(160deg,#1a2a3a,#12202c);border:1px solid #3d7ea855;border-radius:16px;padding:14px;max-width:min(100%,300px);position:relative;overflow:hidden}
 .flask-card .flask-art{width:72px;height:72px;margin:0 auto 8px;font-size:42px;display:grid;place-items:center;filter:drop-shadow(0 6px 12px #2aabee55)}
-.flask-card locked .flask-body{filter:blur(5px);user-select:none}
+.flask-card.locked .flask-body{filter:blur(5px);user-select:none}
 .flask-card .flask-meta{font-size:12px;color:var(--sub);text-align:center}
 .flask-card .flask-unlock{margin-top:8px;width:100%}
 .flask-menu{display:flex;flex-direction:column;gap:10px}
@@ -488,6 +488,741 @@ body[data-nex-theme="light"][data-nex-wallpaper="mint"] .msgs{background-color:#
 .report-file-list{font-size:12px;color:var(--sub);margin:7px 0;overflow-wrap:anywhere}
 .report-upload{display:block;padding:12px;border-radius:12px;background:var(--hover);border:1px dashed #ffffff30;text-align:center;margin:8px 0}
 </style>
+
+<style id="nex-soft3d-theme">
+:root {
+  --card2: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(21, 31, 43, 0.78);
+  --glass-strong: rgba(20, 30, 42, 0.90);
+  --glass-panel: rgba(21, 31, 43, 0.94);
+  --glass-soft: rgba(28, 41, 56, 0.70);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-strong: rgba(255, 255, 255, 0.15);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --glass-blur: 12px;
+  --soft-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 2px 8px rgba(0, 0, 0, 0.20);
+  --soft-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.14);
+  --spring: cubic-bezier(0.22, 1.20, 0.36, 1);
+  --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --bub-out-grad: linear-gradient(155deg, #43a6f7 0%, #2b83db 100%);
+  --bub-in-grad: linear-gradient(160deg, rgba(39, 54, 72, 0.92) 0%, rgba(28, 40, 54, 0.95) 100%);
+}
+
+body[data-nex-glass="air"] {
+  --glass-bg: rgba(21, 31, 43, 0.62);
+  --glass-strong: rgba(20, 30, 42, 0.74);
+  --glass-panel: rgba(21, 31, 43, 0.86);
+  --glass-soft: rgba(28, 41, 56, 0.56);
+  --glass-blur: 16px;
+}
+body[data-nex-glass="dense"] {
+  --glass-bg: rgba(22, 32, 43, 0.96);
+  --glass-strong: rgba(21, 31, 42, 0.98);
+  --glass-panel: #17212b;
+  --glass-soft: #1d2936;
+  --glass-blur: 0px;
+}
+
+body[data-nex-theme="light"] {
+  --card2: rgba(24, 38, 53, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.80);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --glass-panel: rgba(250, 252, 255, 0.96);
+  --glass-soft: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(20, 42, 66, 0.10);
+  --glass-border-strong: rgba(20, 42, 66, 0.15);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --soft-shadow: 0 12px 28px rgba(20, 42, 66, 0.12), 0 2px 8px rgba(20, 42, 66, 0.06);
+  --soft-shadow-sm: 0 4px 12px rgba(20, 42, 66, 0.08), 0 1px 3px rgba(20, 42, 66, 0.04);
+  --bub-out-grad: linear-gradient(155deg, #dcf1ff 0%, #c4e6ff 100%);
+  --bub-in-grad: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 249, 253, 0.94) 100%);
+}
+body[data-nex-theme="light"][data-nex-glass="air"] {
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-strong: rgba(255, 255, 255, 0.80);
+  --glass-panel: rgba(250, 252, 255, 0.90);
+}
+body[data-nex-theme="light"][data-nex-glass="dense"] {
+  --glass-bg: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-panel: #ffffff;
+  --glass-soft: #f7faff;
+  --glass-blur: 0px;
+}
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+}
+
+body {
+  background:
+    radial-gradient(680px 520px at 14% 12%, rgba(51, 144, 236, 0.16), transparent 65%),
+    radial-gradient(620px 520px at 88% 84%, rgba(124, 92, 255, 0.14), transparent 65%),
+    var(--bg);
+}
+
+/* Тонкие мягкие скроллбары */
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(139, 154, 171, 0.24);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(139, 154, 171, 0.42); }
+
+/* Убираем тяжёлые глобальные transition: box-shadow / opacity с каждого элемента */
+button, .ci, .di, .ln, .gt, .nl, .bub, .card, .field, .ib {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.22s var(--smooth);
+}
+
+/* ---------- ЭКРАН АВТОРИЗАЦИИ / РЕГИСТРАЦИИ ---------- */
+.auth {
+  background:
+    radial-gradient(640px 500px at 18% 16%, rgba(42, 171, 238, 0.22), transparent 64%),
+    radial-gradient(560px 480px at 84% 82%, rgba(132, 94, 247, 0.18), transparent 64%),
+    var(--bg);
+}
+.acard {
+  max-width: 396px;
+  padding: 28px 24px 24px;
+  border-radius: 28px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow), var(--glass-rim);
+  animation: nexSoftIn 0.36s var(--smooth) both;
+}
+.logo {
+  border-radius: 26px;
+  box-shadow:
+    0 12px 28px rgba(42, 171, 238, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.30s var(--spring);
+}
+.logo:hover { transform: translateY(-2px) scale(1.03); }
+.seg {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 4px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.20);
+}
+body[data-nex-theme="light"] .seg {
+  background: rgba(20, 42, 66, 0.06);
+  box-shadow: inset 0 1px 4px rgba(20, 42, 66, 0.08);
+}
+.seg button { border-radius: 12px; }
+.seg .on {
+  background: linear-gradient(155deg, #43b6ff, #2790e8);
+  box-shadow: 0 5px 14px rgba(42, 171, 238, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+.field {
+  background: rgba(10, 17, 26, 0.46);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.20);
+}
+.field:focus {
+  border-color: rgba(106, 179, 243, 0.78);
+  background: rgba(10, 17, 26, 0.62);
+  box-shadow: 0 0 0 3px rgba(42, 171, 238, 0.18);
+}
+body[data-nex-theme="light"] .field {
+  background: rgba(235, 242, 249, 0.78);
+  box-shadow: inset 0 1px 4px rgba(20, 42, 66, 0.08);
+}
+body[data-nex-theme="light"] .field:focus { background: #ffffff; }
+.alt-box { border-top-color: var(--glass-border); }
+.alt-opt { border-radius: 14px; }
+.alt-opt:hover { background: rgba(255, 255, 255, 0.07); }
+body[data-nex-theme="light"] .alt-opt:hover { background: rgba(20, 42, 66, 0.05); }
+
+/* ---------- КНОПКИ, ГРАНИЦЫ И ОБЩИЙ 3D-ОБЪЁМ ---------- */
+.btn {
+  max-width: 100%;
+  border-radius: 15px;
+  background: linear-gradient(155deg, #42b5ff, #248be3);
+  box-shadow:
+    0 6px 18px rgba(42, 171, 238, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+.btn:active { transform: scale(0.97) translateY(0); }
+.btn.sec {
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+}
+.ib:hover { background: rgba(255, 255, 255, 0.09); }
+body[data-nex-theme="light"] .ib:hover { background: rgba(20, 42, 66, 0.07); }
+.ib:active { transform: scale(0.90); }
+.av {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Исправление кнопок, выходящих за рамки карточек, строк и шторок */
+.card {
+  margin: 10px 10px 0;
+  border-radius: 20px;
+  background: var(--glass-soft);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+  overflow: hidden;
+}
+.card > p.sub,
+.card .profile-rating {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.card > p.sub {
+  color: var(--sub);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.card > .btn {
+  width: calc(100% - 28px) !important;
+  max-width: calc(100% - 28px);
+  margin: 8px 14px 4px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card .ln {
+  margin: 2px 6px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.card .ln > div { min-width: 0; }
+.card .ln .btn {
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 12px;
+}
+.card .ln .ib { flex-shrink: 0; }
+.card .di {
+  margin: 2px 8px;
+  width: calc(100% - 16px);
+  border-radius: 14px;
+}
+.ln:hover { background: rgba(255, 255, 255, 0.06); }
+body[data-nex-theme="light"] .ln:hover { background: rgba(20, 42, 66, 0.05); }
+
+.status-picker {
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+}
+.chip {
+  flex-wrap: wrap;
+}
+.gate-actions,
+.nex-session-actions,
+.nex-setting-actions {
+  flex-wrap: wrap;
+}
+.gate-actions .btn,
+.nex-session-actions .act,
+.nex-setting-actions button {
+  min-width: 110px;
+}
+.setting-time {
+  flex-wrap: wrap;
+  padding: 8px 14px;
+}
+.setting-time input { min-width: 110px; }
+.nl, .inv-item, .pack-row, .alias-row, .group-member-row, .nex-session-card {
+  min-width: 0;
+}
+.nl b, .inv-item .numtxt, .alias-row b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.buy, .nex-session-revoke, .pack-row .btn, .alias-row .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.frame-card .btn {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+.act {
+  padding: 12px 12px;
+  border-radius: 13px;
+}
+
+/* ---------- САЙДБАР И СПИСОК ЧАТОВ ---------- */
+.side {
+  background: var(--glass-panel);
+  border-right: 1px solid var(--glass-border) !important;
+}
+.sh { padding: 10px 10px 8px; }
+.search {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.16);
+}
+.search:focus-within {
+  border-color: rgba(106, 179, 243, 0.65);
+  box-shadow: 0 0 0 3px rgba(42, 171, 238, 0.14);
+}
+body[data-nex-theme="light"] .search {
+  background: rgba(226, 235, 245, 0.72);
+  box-shadow: inset 0 1px 3px rgba(20, 42, 66, 0.08);
+}
+.folders {
+  border-bottom: 1px solid var(--glass-border);
+  gap: 2px;
+}
+.fold { border-radius: 12px 12px 0 0; }
+.fold:hover { color: var(--txt); }
+.fold.on::after {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 8px rgba(106, 179, 243, 0.55);
+}
+.list {
+  contain: layout style;
+}
+.ci {
+  margin: 3px 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  contain: layout style;
+}
+.ci:hover {
+  background: rgba(255, 255, 255, 0.065);
+}
+.ci.on {
+  background: linear-gradient(135deg, rgba(51, 144, 236, 0.28), rgba(42, 171, 238, 0.12));
+  border-color: rgba(106, 179, 243, 0.30);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+body[data-nex-theme="light"] .ci:hover { background: rgba(24, 38, 53, 0.05); }
+body[data-nex-theme="light"] .ci.on {
+  background: linear-gradient(135deg, rgba(42, 171, 238, 0.18), rgba(42, 171, 238, 0.07));
+  border-color: rgba(42, 171, 238, 0.25);
+  box-shadow: 0 4px 12px rgba(20, 42, 66, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.bd {
+  background: linear-gradient(150deg, #42b5ff, #238be3);
+  box-shadow: 0 3px 8px rgba(42, 171, 238, 0.32);
+}
+.bd.mute { background: rgba(112, 128, 144, 0.55); box-shadow: none; }
+.fab {
+  background: linear-gradient(150deg, #49bcff, #2288e2);
+  box-shadow:
+    0 10px 24px rgba(42, 171, 238, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.40);
+}
+.fab:hover { transform: translateY(-2px) scale(1.05); }
+.fab:active { transform: scale(0.92); }
+.empty span {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+/* ---------- ЧАТ: ПЛАВАЮЩАЯ ШАПКА, ПОЛЕ ВВОДА И 3D-ПУЗЫРИ ---------- */
+.main {
+  transition: transform 0.32s var(--smooth);
+}
+.msgs {
+  padding: calc(74px + var(--st)) 12px calc(var(--ih, 78px) + 16px);
+  background-image:
+    radial-gradient(ellipse 75% 60% at 18% 18%, rgba(42, 171, 238, 0.12), transparent 70%),
+    radial-gradient(ellipse 75% 60% at 84% 82%, rgba(126, 87, 255, 0.11), transparent 70%),
+    var(--doodle);
+  background-size: 100% 100%, 100% 100%, 280px 280px;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-position: center, center, 0 0;
+  contain: layout style;
+}
+.msgs.has-pin {
+  padding-top: calc(122px + var(--st));
+}
+.row { contain: layout style; }
+
+/* Плавающая стеклянная шапка чата (лёгкий GPU-blur только на ней) */
+.ch {
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  padding: calc(4px + var(--st)) 6px 4px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+}
+.ch .who { min-width: 0; overflow: hidden; }
+.ch .acts { flex-shrink: 0; }
+body[data-nex-theme="light"] .ch .rb,
+body[data-nex-theme="light"] .ch .rb .ib,
+body[data-nex-theme="light"] .ch .acts .ib {
+  color: var(--txt);
+}
+
+.pinned-banner {
+  top: calc(68px + var(--st));
+  left: 12px;
+  right: 12px;
+  border-radius: 15px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-left: 3.5px solid var(--acc);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+}
+.pinned-banner:active { transform: scale(0.99); }
+
+/* Без тяжёлого blur внутри скроллящегося списка сообщений */
+.day span {
+  background: var(--glass-strong);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  padding: 4px 13px;
+  border-radius: 999px;
+}
+.svc span {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Объёмные мягкие пузыри сообщений */
+.bub {
+  border-radius: 19px;
+  padding: 9px 13px 7px;
+  background: var(--bub-in-grad);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.out .bub {
+  background: var(--bub-out-grad);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 5px 15px rgba(34, 134, 224, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+body[data-nex-theme="light"] .bub {
+  box-shadow:
+    0 2px 10px rgba(20, 42, 66, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+body[data-nex-theme="light"] .out .bub {
+  color: #10263b;
+  border-color: rgba(38, 155, 224, 0.20);
+  box-shadow:
+    0 3px 12px rgba(38, 155, 224, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+body[data-nex-theme="light"] .out .fw { color: #1969a8; }
+body[data-nex-theme="light"] .out .checks { color: #5483a8; }
+body[data-nex-theme="light"] .out .checks.read { color: #1f87d6; }
+body[data-nex-theme="light"] .out .voice-play { background: #269be0; color: #fff; }
+body[data-nex-theme="light"] .out .voice-wave span { background: rgba(31, 135, 214, 0.30); }
+body[data-nex-theme="light"] .out .voice-wave span.played { background: #1f87d6; }
+body[data-nex-theme="light"] .out .voice-info { color: #466a88; }
+
+.out.tail .bub { border-bottom-right-radius: 5px; }
+.in.tail .bub { border-bottom-left-radius: 5px; }
+.row.new .bub {
+  animation: nexBubPop 0.28s var(--spring) both;
+}
+
+.reply-in-bubble {
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.10);
+}
+body[data-nex-theme="light"] .reply-in-bubble {
+  background: rgba(38, 155, 224, 0.10);
+  color: #294964;
+}
+body[data-nex-theme="light"] .reply-in-bubble b { color: #1a73b8; }
+
+.rx-chip {
+  border-radius: 14px;
+}
+.rx-chip:hover { transform: scale(1.05); }
+.rx-chip:active { transform: scale(0.94); }
+body[data-nex-theme="light"] .rx-chip {
+  background: rgba(24, 38, 53, 0.06);
+  border-color: rgba(24, 38, 53, 0.12);
+  color: var(--txt);
+}
+body[data-nex-theme="light"] .rx-chip.mine {
+  background: rgba(38, 155, 224, 0.16);
+  border-color: rgba(38, 155, 224, 0.45);
+}
+
+/* Плавающее стеклянное поле ввода */
+.ia {
+  background: transparent;
+  padding: 6px 10px calc(10px + var(--sb));
+}
+.ibox {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 24px;
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+  overflow: hidden;
+}
+.ibox .ib {
+  width: 40px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.ibox:focus-within {
+  border-color: rgba(106, 179, 243, 0.55);
+  box-shadow: var(--soft-shadow-sm), 0 0 0 3px rgba(42, 171, 238, 0.14), var(--glass-rim);
+}
+.reply-bar, .voice-bar {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+  animation: nexSoftIn 0.22s var(--smooth) both;
+}
+.reply-bar { border-left: 3.5px solid var(--acc); }
+.sendb {
+  background: linear-gradient(150deg, #47baff, #2287e0);
+  box-shadow:
+    0 6px 18px rgba(42, 171, 238, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+.sendb:hover { transform: scale(1.05); }
+.sendb:active { transform: scale(0.92); }
+
+.down {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--soft-shadow-sm), var(--glass-rim);
+}
+.down:hover { transform: translateY(-2px) scale(1.05); }
+.down:active { transform: scale(0.92); }
+
+.mutebar, .chat-gate {
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--soft-shadow), var(--glass-rim);
+}
+
+/* ---------- ПОПАПЫ, ШТОРКИ, ДРОУЭР, ПРОФИЛЬ И ТОСТ ---------- */
+.pop, .emo {
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 18px;
+  box-shadow: var(--soft-shadow), var(--glass-rim);
+  animation: nexMenuOpen 0.20s var(--smooth) both;
+}
+.pop {
+  top: calc(66px + var(--st));
+  right: 10px;
+  transform-origin: top right;
+  max-width: calc(100vw - 20px);
+}
+.pop button { border-radius: 12px; }
+.emo {
+  transform-origin: bottom left;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+}
+
+/* Без backdrop-filter на полноэкранном .wrap (главная причина лагов!) */
+.wrap {
+  background: rgba(6, 11, 18, 0.52);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: opacity 0.24s ease;
+}
+.sheet {
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 26px 26px 0 0;
+  box-shadow: var(--soft-shadow), var(--glass-rim);
+  overflow-x: hidden;
+  transform: translateY(100%);
+  transition: transform 0.30s var(--smooth);
+}
+@media (min-width: 860px) {
+  .sheet {
+    border-radius: 24px;
+    transform: translateY(20px) scale(0.96);
+  }
+}
+
+/* ДРОУЭР И ПРОФИЛЬ/НАСТРОЙКИ — ПЛАВНЫЙ ВЫЕЗД С ЛЕВОГО КРАЯ */
+.wrap.dw {
+  background: rgba(6, 11, 18, 0);
+  opacity: 1;
+  visibility: hidden;
+  pointer-events: none;
+  transition: background-color 0.28s ease, visibility 0s 0.28s;
+}
+.wrap.dw.on {
+  background: rgba(6, 11, 18, 0.50);
+  visibility: visible;
+  pointer-events: auto;
+  transition: background-color 0.28s ease, visibility 0s 0s;
+}
+.drawer {
+  background: var(--glass-panel);
+  border-right: 1px solid var(--glass-border-strong);
+  box-shadow: 14px 0 38px rgba(0, 0, 0, 0.36);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transform: translate3d(-104%, 0, 0);
+  transition: transform 0.30s var(--smooth);
+}
+.wrap.dw.on .drawer {
+  transform: translate3d(0, 0, 0);
+}
+.dh {
+  background: linear-gradient(145deg, rgba(38, 86, 132, 0.72), rgba(21, 37, 54, 0.65));
+  border-bottom: 1px solid var(--glass-border);
+}
+body[data-nex-theme="light"] .dh {
+  background: linear-gradient(145deg, rgba(42, 171, 238, 0.20), rgba(106, 179, 243, 0.10));
+}
+body[data-nex-theme="light"] .dh small { color: var(--sub); }
+.di {
+  margin: 2px 8px;
+  width: calc(100% - 16px);
+  border-radius: 14px;
+}
+.di:hover { background: rgba(255, 255, 255, 0.08); }
+body[data-nex-theme="light"] .di:hover { background: rgba(20, 42, 66, 0.06); }
+
+/* Профиль и Настройки (.page) теперь выезжают строго С ЛЕВОГО КРАЯ, а не из центра/воздуха */
+.page {
+  background: var(--glass-panel);
+  border-right: 1px solid var(--glass-border);
+  overflow-x: hidden;
+  transform: translate3d(-104%, 0, 0);
+  visibility: hidden;
+  transition: transform 0.32s var(--smooth), visibility 0s 0.32s;
+}
+.page.on {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition: transform 0.32s var(--smooth), visibility 0s 0s;
+}
+.pbar {
+  background: var(--glass-strong);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: none;
+}
+.ph {
+  background: var(--glass-soft);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.toast {
+  background: var(--glass-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 999px;
+  box-shadow: var(--soft-shadow), var(--glass-rim);
+  transition: opacity 0.24s ease, transform 0.28s var(--smooth);
+}
+
+/* ---------- 3D-ПОДАРКИ И КОЛЛЕКЦИИ ---------- */
+.gcard, .gt, .vbg, .gift-preview, .frame-gcard {
+  border-radius: 22px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.gt:hover, .gcard:hover {
+  transform: translateY(-2px);
+}
+.nex-setting-option {
+  border-radius: 14px;
+  border-color: var(--glass-border);
+}
+.nex-setting-option.active {
+  box-shadow: 0 4px 12px rgba(42, 171, 238, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+.toggle {
+  transition: background-color 0.22s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.26);
+}
+.toggle:after {
+  transition: transform 0.24s var(--spring);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+
+
+/* Фикс размера аватарки в чужом профиле внутри орбиты подарков */
+.pin-orbit-wrap {
+  margin: 20px auto 18px;
+}
+.pin-orbit-wrap > .av {
+  position: relative;
+  z-index: 5;
+  --s: 88px !important;
+  width: 88px !important;
+  height: 88px !important;
+  flex: 0 0 88px;
+  font-size: 35px;
+}
+
+/* Отключение 3D-эффектов пользователем */
+body[data-nex-3d="off"] .bub,
+body[data-nex-3d="off"] .out .bub,
+body[data-nex-3d="off"] .btn,
+body[data-nex-3d="off"] .fab,
+body[data-nex-3d="off"] .sendb,
+body[data-nex-3d="off"] .card,
+body[data-nex-3d="off"] .gcard,
+body[data-nex-3d="off"] .gt {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+@keyframes nexSoftIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nexMenuOpen {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes nexBubPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -543,7 +1278,7 @@ body[data-nex-theme="light"][data-nex-wallpaper="mint"] .msgs{background-color:#
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 7h3l-6 6-6-6h3L8 3z"/></symbol>
 <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.2 3.8L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3zM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14zM18 13l.7 1.8L20.5 15l-1.8.7L18 17.5l-.7-1.8L15.5 15l1.8-.7L18 13z"/></symbol>
 <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 18a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M8.5 14h7"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
 <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M5 19l1.5-1.5"/></symbol>
@@ -4146,373 +4881,6 @@ const saccade = {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-
-                el.innerHTML = WatchNFT.render({ size: 256 });
-     : WatchNFT.startClock(el.querySelector('svg'));
-  Node /  : const WatchNFT = require('./watch-nft.js');
-*/
-(function (root) {
-  var uid = 0;
-  var P = function (a, r) {
-    var t = a * Math.PI / 180;
-    return [256 + r * Math.cos(t), 256 + r * Math.sin(t)];
-  };
-  var f = function (n) { return +n.toFixed(1); };
-
-  var DEFAULTS = {
-    size: 512,
-    rounded: true,
-    backdrop: ['#22b58a', '#0f6652', '#04231e'],   //  ,  ,  
-    dial: ['#1c9a74', '#0d6a52', '#06382c'],
-    brand: 'TELETIME',
-    sub: 'AUTOMATIC',
-    date: new Date().getDate(),
-    time: [10, 10, 7],                              //  ,  ,  
-    pattern: true
-  };
-
-  function render(o) {
-    o = Object.assign({}, DEFAULTS, o || {});
-    var id = 'wn' + (++uid) + '_';
-    var u = function (n) { return id + n; };
-    var s = [];
-    var add = function (x) { s.push(x); };
-
-    add('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + o.size + '" height="' + o.size + '" viewBox="0 0 512 512" data-wn="' + id + '">');
-    add('<defs>' +
-      '<radialGradient id="' + u('bg') + '" cx="50%" cy="46%" r="75%"><stop offset="0" stop-color="' + o.backdrop[0] + '"/><stop offset=".55" stop-color="' + o.backdrop[1] + '"/><stop offset="1" stop-color="' + o.backdrop[2] + '"/></radialGradient>' +
-      '<radialGradient id="' + u('vig') + '" cx="50%" cy="50%" r="72%"><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient>' +
-      '<radialGradient id="' + u('glow') + '"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + u('gA') + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".25" stop-color="#f6d365"/><stop offset=".5" stop-color="#c8921a"/><stop offset=".72" stop-color="#f9e08a"/><stop offset="1" stop-color="#8a5a08"/></linearGradient>' +
-      '<linearGradient id="' + u('gB') + '" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a5a08"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#d9a21b"/><stop offset=".8" stop-color="#fff3b0"/><stop offset="1" stop-color="#b9810f"/></linearGradient>' +
-      '<linearGradient id="' + u('lC') + '"><stop offset="0" stop-color="#8a5a08"/><stop offset=".25" stop-color="#e6b02e"/><stop offset=".5" stop-color="#fff3b0"/><stop offset=".75" stop-color="#e6b02e"/><stop offset="1" stop-color="#8a5a08"/></linearGradient>' +
-      '<linearGradient id="' + u('lS') + '"><stop offset="0" stop-color="#6b4506"/><stop offset=".3" stop-color="#c8921a"/><stop offset=".5" stop-color="#f2d36b"/><stop offset=".7" stop-color="#c8921a"/><stop offset="1" stop-color="#6b4506"/></linearGradient>' +
-      '<linearGradient id="' + u('cr') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a08"/><stop offset=".35" stop-color="#fff0a0"/><stop offset=".6" stop-color="#e0a928"/><stop offset="1" stop-color="#7a4d06"/></linearGradient>' +
-      '<radialGradient id="' + u('dl') + '" cx="42%" cy="38%" r="75%"><stop offset="0" stop-color="' + o.dial[0] + '"/><stop offset=".6" stop-color="' + o.dial[1] + '"/><stop offset="1" stop-color="' + o.dial[2] + '"/></radialGradient>' +
-      '<linearGradient id="' + u('fT') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + o.backdrop[2] + '" stop-opacity=".6"/><stop offset=".7" stop-color="' + o.backdrop[2] + '" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="' + u('fB') + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + o.backdrop[2] + '" stop-opacity=".6"/><stop offset=".7" stop-color="' + o.backdrop[2] + '" stop-opacity="0"/></linearGradient>' +
-      '<clipPath id="' + u('clip') + '"><circle cx="256" cy="256" r="70"/></clipPath>' +
-      '<path id="' + u('gem') + '" d="M-7 -4L-3 -8H3L7 -4L0 8Z"/>' +
-      '<path id="' + u('crw') + '" d="M-8 6L-9 -5L-4 0L0 -7L4 0L9 -5L8 6Z"/>' +
-      '<path id="' + u('sp') + '" d="M0 -1Q.07 -.07 1 0Q.07 .07 0 1Q-.07 .07 -1 0Q-.07 -.07 0 -1Z"/>' +
-      '</defs>');
-
-    var R = o.rounded ? ' rx="36"' : '';
-    add('<rect width="512" height="512"' + R + ' fill="url(#' + u('bg') + ')"/>');
-
-    //   (symbol pattern)    
-    if (o.pattern) {
-      [[150, 12, 1.35, .20, 0], [198, 18, 1.15, .14, 10], [246, 26, 1, .09, 4]].forEach(function (g, ri) {
-        add('<g fill="#fff" opacity="' + g[3] + '">');
-        for (var i = 0; i < g[1]; i++) {
-          var p = P(g[4] + i * 360 / g[1], g[0]);
-          if (Math.abs(p[0] - 256) < 60 || p[0] < 24 || p[0] > 488 || p[1] < 24 || p[1] > 488) continue;
-          var sym = (i + ri) % 2 ? 'crw' : 'gem';
-          add('<use href="#' + u(sym) + '" xlink:href="#' + u(sym) + '" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ') rotate(' + ((i * 23) % 40 - 20) + ') scale(' + g[2] + ')"/>');
-        }
-        add('</g>');
-      });
-    }
-    add('<rect width="512" height="512"' + R + ' fill="url(#' + u('vig') + ')"/>');
-    add('<circle cx="256" cy="256" r="190" fill="url(#' + u('glow') + ')"/>');
-
-    //  
-    var wAt = function (y) { return 84 - (150 - y) / 120 * 14; };
-    [false, true].forEach(function (mir) {
-      var Y = function (y) { return mir ? 512 - y : y; };
-      var w0 = wAt(150) + 3, w1 = wAt(36) + 3;
-      var d = 'M' + (256 - w0 / 2) + ' ' + Y(190) + 'L' + (256 + w0 / 2) + ' ' + Y(190) + 'L' + (256 + w1 / 2) + ' ' + Y(36) + 'L' + (256 - w1 / 2) + ' ' + Y(36) + 'Z';
-      add('<path d="' + d + '" fill="#4b3004" stroke="#2f1d02" stroke-width="1.5" stroke-linejoin="round"/>');
-      for (var k = 0; k < 7; k++) {
-        var yb = 158 - k * 17, yt = yb - 15, w = wAt(yb - 7) - 1;
-        var cw = .42 * w, g = 2.6, sw = (w - cw - 2 * g) / 2, xl = 256 - w / 2;
-        var ry = f(mir ? Y(yb) : Y(yt));
-        add('<rect x="' + f(xl) + '" y="' + ry + '" width="' + f(sw) + '" height="15" rx="4" fill="url(#' + u('lS') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<rect x="' + f(256 - cw / 2) + '" y="' + ry + '" width="' + f(cw) + '" height="15" rx="4.5" fill="url(#' + u('lC') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<rect x="' + f(256 + cw / 2 + g) + '" y="' + ry + '" width="' + f(sw) + '" height="15" rx="4" fill="url(#' + u('lS') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<path d="M' + f(256 - cw / 2 + 4) + ' ' + f(+ry + 2.2) + 'H' + f(256 + cw / 2 - 4) + '" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>');
-        add('<path d="M' + f(256 - cw / 2 + 4) + ' ' + f(+ry + 13.2) + 'H' + f(256 + cw / 2 - 4) + '" stroke="#6b4506" stroke-width="1" stroke-linecap="round" opacity=".55"/>');
-      }
-      add('<path d="' + d + '" fill="url(#' + u(mir ? 'fB' : 'fT') + ')"/>');
-    });
-
-    //  
-    [[186, 136], [298, 136], [186, 314], [298, 314]].forEach(function (p) {
-      add('<rect x="' + p[0] + '" y="' + p[1] + '" width="28" height="62" rx="9" fill="url(#' + u('gB') + ')" stroke="#6b4506" stroke-width="2.2"/>');
-      add('<rect x="' + (p[0] + 4) + '" y="' + (p[1] + 5) + '" width="5" height="52" rx="2.5" fill="#fff" opacity=".35"/>');
-    });
-
-    //    
-    [226, 275].forEach(function (y) {
-      add('<rect x="344" y="' + y + '" width="26" height="11" rx="4.5" fill="url(#' + u('cr') + ')" stroke="#6b4506" stroke-width="1.8"/>');
-    });
-    add('<rect x="350" y="236" width="30" height="40" rx="7" fill="url(#' + u('cr') + ')" stroke="#6b4506" stroke-width="2.2"/>');
-    for (var x = 357; x < 378; x += 3.6) add('<path d="M' + f(x) + ' 240V272" stroke="#6b4506" stroke-width="1.3" opacity=".8"/>');
-
-    //        
-    add('<circle cx="259" cy="260" r="104" fill="#000" opacity=".28"/>');
-    add('<circle cx="256" cy="256" r="104" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="2.5"/>');
-    add('<circle cx="256" cy="256" r="99" fill="url(#' + u('gB') + ')" stroke="#fff3b0" stroke-width=".9"/>');
-    add('<circle cx="256" cy="256" r="95" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.2"/>');
-    for (var i = 0; i < 60; i++) {
-      var a = P(i * 6, 81), b = P(i * 6, 94), c = P(i * 6 + 3.1, 81), e = P(i * 6 + 3.1, 94);
-      add('<path d="M' + f(a[0]) + ' ' + f(a[1]) + 'L' + f(b[0]) + ' ' + f(b[1]) + '" stroke="#7a4d06" stroke-width="2.6" stroke-linecap="round"/>');
-      add('<path d="M' + f(c[0]) + ' ' + f(c[1]) + 'L' + f(e[0]) + ' ' + f(e[1]) + '" stroke="#fff6c4" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>');
-    }
-    add('<circle cx="256" cy="256" r="79" fill="url(#' + u('gB') + ')" stroke="#6b4506" stroke-width="1.8"/>');
-    add('<circle cx="256" cy="256" r="73" fill="#3b2504"/>');
-
-    //  
-    add('<circle cx="256" cy="256" r="70" fill="url(#' + u('dl') + ')"/><g clip-path="url(#' + u('clip') + ')">');
-    for (i = 0; i < 90; i++) {
-      var q = P(i * 4, 72);
-      add('<path d="M256 256L' + f(q[0]) + ' ' + f(q[1]) + '" stroke="' + (i % 2 ? '#000' : '#fff') + '" stroke-width="3.2" opacity="' + (i % 2 ? .1 : .07) + '"/>');
-    }
-    add('</g><circle cx="256" cy="256" r="70" fill="none" stroke="#04241c" stroke-width="1.5"/>');
-    for (i = 0; i < 60; i++) {
-      var m1 = P(i * 6, 66), m2 = P(i * 6, 68.5);
-      add('<path d="M' + f(m1[0]) + ' ' + f(m1[1]) + 'L' + f(m2[0]) + ' ' + f(m2[1]) + '" stroke="#f3e3b0" stroke-width="' + (i % 5 ? .7 : 1.2) + '" opacity=".85"/>');
-    }
-    for (i = 0; i < 12; i++) {
-      if (i === 3) continue;
-      if (i === 0) {
-        [-4.2, 4.2].forEach(function (dx) {
-          add('<rect x="' + f(256 + dx - 2.6) + '" y="193" width="5.2" height="15" rx="1.3" fill="#fff7d1" stroke="url(#' + u('gA') + ')" stroke-width="1.6"/>');
-        });
-      } else {
-        add('<rect transform="rotate(' + i * 30 + ' 256 256)" x="252.8" y="194" width="6.4" height="15" rx="1.5" fill="#fff7d1" stroke="url(#' + u('gA') + ')" stroke-width="1.7"/>');
-      }
-    }
-
-    //  ,  ,  
-    var F = 'font-family="Georgia,\'Times New Roman\',serif"';
-    add('<rect x="293" y="245" width="27" height="22" rx="2.5" fill="url(#' + u('gA') + ')" stroke="#6b4506"/><rect x="295.2" y="247.2" width="22.6" height="17.6" rx="1.5" fill="#fdfcf2"/>');
-    add('<text data-date x="306.5" y="260.2" ' + F + ' font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1b1b1b">' + o.date + '</text>');
-    add('<path d="M246 229L245 218L250.5 223L256 215L261.5 223L267 218L266 229Z" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width=".8" stroke-linejoin="round"/>');
-    add('<circle cx="245" cy="217" r="1.6" fill="#fff3b0"/><circle cx="256" cy="214" r="1.6" fill="#fff3b0"/><circle cx="267" cy="217" r="1.6" fill="#fff3b0"/>');
-    add('<text x="256" y="277" ' + F + ' font-size="7.5" letter-spacing="1.6" text-anchor="middle" fill="#f6d365">' + o.brand + '</text>');
-    add('<text x="256" y="288" ' + F + ' font-size="5.2" letter-spacing="1.2" text-anchor="middle" fill="#f3e3b0" opacity=".9">' + o.sub + '</text>');
-
-    //   (  +    ),       setTime
-    var H = 'M-6 6L-7 -16L0 -46L7 -16L6 6Z', Hi = 'M-3 0L-3.5 -16L0 -38L3.5 -16L3 0Z';
-    var M = 'M-4.5 6L-5 -30L0 -64L5 -30L4.5 6Z', Mi = 'M-2 0L-2.2 -30L0 -56L2.2 -30L2 0Z';
-    var hand = function (k, d, di) {
-      add('<g data-hand="' + k + '" data-off="3" opacity=".28"><path d="' + d + '" fill="#000"/></g>');
-      add('<g data-hand="' + k + '" data-off="0"><path d="' + d + '" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-linejoin="round"/><path d="' + di + '" fill="#fff7d1"/></g>');
-    };
-    hand('h', H, Hi);
-    hand('m', M, Mi);
-    add('<g data-hand="s" data-off="1.5" opacity=".25"><path d="M0 20V-66" stroke="#000" stroke-width="1.6"/></g>');
-    add('<g data-hand="s" data-off="0"><path d="M0 20V-66" stroke="#f6d365" stroke-width="1.6" stroke-linecap="round"/><circle cy="14" r="3.6" fill="#f6d365"/><circle cy="-46" r="3" fill="' + o.dial[1] + '" stroke="#f6d365" stroke-width="1.3"/></g>');
-    add('<circle cx="256" cy="256" r="6.5" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.3"/><circle cx="256" cy="256" r="2.4" fill="#0b4a3a"/>');
-
-    //        
-    add('<g clip-path="url(#' + u('clip') + ')"><path d="M176 160H262L176 300Z" fill="#fff" opacity=".08"/><ellipse cx="222" cy="214" rx="42" ry="20" transform="rotate(-38 222 214)" fill="#fff" opacity=".11"/></g>');
-    var h1 = P(200, 101.5), h2 = P(255, 101.5), s1 = P(15, 101.5), s2 = P(75, 101.5);
-    add('<path d="M' + f(h1[0]) + ' ' + f(h1[1]) + 'A101.5 101.5 0 0 1 ' + f(h2[0]) + ' ' + f(h2[1]) + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>');
-    add('<path d="M' + f(s1[0]) + ' ' + f(s1[1]) + 'A101.5 101.5 0 0 1 ' + f(s2[0]) + ' ' + f(s2[1]) + '" fill="none" stroke="#5a3904" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>');
-
-    //      
-    add('<circle cx="256" cy="168" r="10.5" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.4"/>');
-    add('<g transform="translate(256 168) scale(.9)"><path d="M-6.5 -5H6.5L9 -1L0 9L-9 -1Z" fill="#eafcff" stroke="#6b4506" stroke-width=".9" stroke-linejoin="round"/><path d="M-9 -1H9M-3.5 -5L-4 -1L0 9M3.5 -5L4 -1L0 9" fill="none" stroke="#6ec3e6" stroke-width=".8"/><path d="M-6.5 -5H-3.5L-4 -1H-9Z" fill="#fff"/></g>');
-
-    //  
-    [[190, 186, 15, .95], [92, 100, 15, .85], [425, 148, 11, .8], [84, 408, 11, .7], [432, 418, 17, .85], [112, 262, 8, .7], [408, 330, 8, .7], [350, 90, 8, .6]].forEach(function (p) {
-      add('<use href="#' + u('sp') + '" xlink:href="#' + u('sp') + '" transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')" fill="#fff" opacity="' + p[3] + '"/>');
-    });
-    add('</svg>');
-
-    var svg = s.join('');
-    return svg.replace('</svg>', '</svg>').replace(/
-                el.innerHTML = WatchNFT.render({ size: 256 });
-  Живые стрелки: WatchNFT.startClock(el.querySelector('svg'));
-  Node / бандлер: const WatchNFT = require('./watch-nft.js');
-*/
-(function (root) {
-  var uid = 0;
-  var P = function (a, r) {
-    var t = a * Math.PI / 180;
-    return [256 + r * Math.cos(t), 256 + r * Math.sin(t)];
-  };
-  var f = function (n) { return +n.toFixed(1); };
-
-  var DEFAULTS = {
-    size: 512,
-    rounded: true,
-    backdrop: ['#22b58a', '#0f6652', '#04231e'],   // центр, середина, край
-    dial: ['#1c9a74', '#0d6a52', '#06382c'],
-    brand: 'TELETIME',
-    sub: 'AUTOMATIC',
-    date: new Date().getDate(),
-    time: [10, 10, 7],                              // ч, мин, сек
-    pattern: true
-  };
-
-  function render(o) {
-    o = Object.assign({}, DEFAULTS, o || {});
-    var id = 'wn' + (++uid) + '_';
-    var u = function (n) { return id + n; };
-    var s = [];
-    var add = function (x) { s.push(x); };
-
-    add('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + o.size + '" height="' + o.size + '" viewBox="0 0 512 512" data-wn="' + id + '">');
-    add('<defs>' +
-      '<radialGradient id="' + u('bg') + '" cx="50%" cy="46%" r="75%"><stop offset="0" stop-color="' + o.backdrop[0] + '"/><stop offset=".55" stop-color="' + o.backdrop[1] + '"/><stop offset="1" stop-color="' + o.backdrop[2] + '"/></radialGradient>' +
-      '<radialGradient id="' + u('vig') + '" cx="50%" cy="50%" r="72%"><stop offset=".6" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient>' +
-      '<radialGradient id="' + u('glow') + '"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + u('gA') + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".25" stop-color="#f6d365"/><stop offset=".5" stop-color="#c8921a"/><stop offset=".72" stop-color="#f9e08a"/><stop offset="1" stop-color="#8a5a08"/></linearGradient>' +
-      '<linearGradient id="' + u('gB') + '" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a5a08"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#d9a21b"/><stop offset=".8" stop-color="#fff3b0"/><stop offset="1" stop-color="#b9810f"/></linearGradient>' +
-      '<linearGradient id="' + u('lC') + '"><stop offset="0" stop-color="#8a5a08"/><stop offset=".25" stop-color="#e6b02e"/><stop offset=".5" stop-color="#fff3b0"/><stop offset=".75" stop-color="#e6b02e"/><stop offset="1" stop-color="#8a5a08"/></linearGradient>' +
-      '<linearGradient id="' + u('lS') + '"><stop offset="0" stop-color="#6b4506"/><stop offset=".3" stop-color="#c8921a"/><stop offset=".5" stop-color="#f2d36b"/><stop offset=".7" stop-color="#c8921a"/><stop offset="1" stop-color="#6b4506"/></linearGradient>' +
-      '<linearGradient id="' + u('cr') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a08"/><stop offset=".35" stop-color="#fff0a0"/><stop offset=".6" stop-color="#e0a928"/><stop offset="1" stop-color="#7a4d06"/></linearGradient>' +
-      '<radialGradient id="' + u('dl') + '" cx="42%" cy="38%" r="75%"><stop offset="0" stop-color="' + o.dial[0] + '"/><stop offset=".6" stop-color="' + o.dial[1] + '"/><stop offset="1" stop-color="' + o.dial[2] + '"/></radialGradient>' +
-      '<linearGradient id="' + u('fT') + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + o.backdrop[2] + '" stop-opacity=".6"/><stop offset=".7" stop-color="' + o.backdrop[2] + '" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="' + u('fB') + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + o.backdrop[2] + '" stop-opacity=".6"/><stop offset=".7" stop-color="' + o.backdrop[2] + '" stop-opacity="0"/></linearGradient>' +
-      '<clipPath id="' + u('clip') + '"><circle cx="256" cy="256" r="70"/></clipPath>' +
-      '<path id="' + u('gem') + '" d="M-7 -4L-3 -8H3L7 -4L0 8Z"/>' +
-      '<path id="' + u('crw') + '" d="M-8 6L-9 -5L-4 0L0 -7L4 0L9 -5L8 6Z"/>' +
-      '<path id="' + u('sp') + '" d="M0 -1Q.07 -.07 1 0Q.07 .07 0 1Q-.07 .07 -1 0Q-.07 -.07 0 -1Z"/>' +
-      '</defs>');
-
-    var R = o.rounded ? ' rx="36"' : '';
-    add('<rect width="512" height="512"' + R + ' fill="url(#' + u('bg') + ')"/>');
-
-    // узор (symbol pattern) по кольцам
-    if (o.pattern) {
-      [[150, 12, 1.35, .20, 0], [198, 18, 1.15, .14, 10], [246, 26, 1, .09, 4]].forEach(function (g, ri) {
-        add('<g fill="#fff" opacity="' + g[3] + '">');
-        for (var i = 0; i < g[1]; i++) {
-          var p = P(g[4] + i * 360 / g[1], g[0]);
-          if (Math.abs(p[0] - 256) < 60 || p[0] < 24 || p[0] > 488 || p[1] < 24 || p[1] > 488) continue;
-          var sym = (i + ri) % 2 ? 'crw' : 'gem';
-          add('<use href="#' + u(sym) + '" xlink:href="#' + u(sym) + '" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ') rotate(' + ((i * 23) % 40 - 20) + ') scale(' + g[2] + ')"/>');
-        }
-        add('</g>');
-      });
-    }
-    add('<rect width="512" height="512"' + R + ' fill="url(#' + u('vig') + ')"/>');
-    add('<circle cx="256" cy="256" r="190" fill="url(#' + u('glow') + ')"/>');
-
-    // браслет
-    var wAt = function (y) { return 84 - (150 - y) / 120 * 14; };
-    [false, true].forEach(function (mir) {
-      var Y = function (y) { return mir ? 512 - y : y; };
-      var w0 = wAt(150) + 3, w1 = wAt(36) + 3;
-      var d = 'M' + (256 - w0 / 2) + ' ' + Y(190) + 'L' + (256 + w0 / 2) + ' ' + Y(190) + 'L' + (256 + w1 / 2) + ' ' + Y(36) + 'L' + (256 - w1 / 2) + ' ' + Y(36) + 'Z';
-      add('<path d="' + d + '" fill="#4b3004" stroke="#2f1d02" stroke-width="1.5" stroke-linejoin="round"/>');
-      for (var k = 0; k < 7; k++) {
-        var yb = 158 - k * 17, yt = yb - 15, w = wAt(yb - 7) - 1;
-        var cw = .42 * w, g = 2.6, sw = (w - cw - 2 * g) / 2, xl = 256 - w / 2;
-        var ry = f(mir ? Y(yb) : Y(yt));
-        add('<rect x="' + f(xl) + '" y="' + ry + '" width="' + f(sw) + '" height="15" rx="4" fill="url(#' + u('lS') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<rect x="' + f(256 - cw / 2) + '" y="' + ry + '" width="' + f(cw) + '" height="15" rx="4.5" fill="url(#' + u('lC') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<rect x="' + f(256 + cw / 2 + g) + '" y="' + ry + '" width="' + f(sw) + '" height="15" rx="4" fill="url(#' + u('lS') + ')" stroke="#5c3a05" stroke-width=".8"/>');
-        add('<path d="M' + f(256 - cw / 2 + 4) + ' ' + f(+ry + 2.2) + 'H' + f(256 + cw / 2 - 4) + '" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>');
-        add('<path d="M' + f(256 - cw / 2 + 4) + ' ' + f(+ry + 13.2) + 'H' + f(256 + cw / 2 - 4) + '" stroke="#6b4506" stroke-width="1" stroke-linecap="round" opacity=".55"/>');
-      }
-      add('<path d="' + d + '" fill="url(#' + u(mir ? 'fB' : 'fT') + ')"/>');
-    });
-
-    // ушки
-    [[186, 136], [298, 136], [186, 314], [298, 314]].forEach(function (p) {
-      add('<rect x="' + p[0] + '" y="' + p[1] + '" width="28" height="62" rx="9" fill="url(#' + u('gB') + ')" stroke="#6b4506" stroke-width="2.2"/>');
-      add('<rect x="' + (p[0] + 4) + '" y="' + (p[1] + 5) + '" width="5" height="52" rx="2.5" fill="#fff" opacity=".35"/>');
-    });
-
-    // заводная головка
-    [226, 275].forEach(function (y) {
-      add('<rect x="344" y="' + y + '" width="26" height="11" rx="4.5" fill="url(#' + u('cr') + ')" stroke="#6b4506" stroke-width="1.8"/>');
-    });
-    add('<rect x="350" y="236" width="30" height="40" rx="7" fill="url(#' + u('cr') + ')" stroke="#6b4506" stroke-width="2.2"/>');
-    for (var x = 357; x < 378; x += 3.6) add('<path d="M' + f(x) + ' 240V272" stroke="#6b4506" stroke-width="1.3" opacity=".8"/>');
-
-    // корпус и рифлёный безель
-    add('<circle cx="259" cy="260" r="104" fill="#000" opacity=".28"/>');
-    add('<circle cx="256" cy="256" r="104" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="2.5"/>');
-    add('<circle cx="256" cy="256" r="99" fill="url(#' + u('gB') + ')" stroke="#fff3b0" stroke-width=".9"/>');
-    add('<circle cx="256" cy="256" r="95" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.2"/>');
-    for (var i = 0; i < 60; i++) {
-      var a = P(i * 6, 81), b = P(i * 6, 94), c = P(i * 6 + 3.1, 81), e = P(i * 6 + 3.1, 94);
-      add('<path d="M' + f(a[0]) + ' ' + f(a[1]) + 'L' + f(b[0]) + ' ' + f(b[1]) + '" stroke="#7a4d06" stroke-width="2.6" stroke-linecap="round"/>');
-      add('<path d="M' + f(c[0]) + ' ' + f(c[1]) + 'L' + f(e[0]) + ' ' + f(e[1]) + '" stroke="#fff6c4" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>');
-    }
-    add('<circle cx="256" cy="256" r="79" fill="url(#' + u('gB') + ')" stroke="#6b4506" stroke-width="1.8"/>');
-    add('<circle cx="256" cy="256" r="73" fill="#3b2504"/>');
-
-    // циферблат
-    add('<circle cx="256" cy="256" r="70" fill="url(#' + u('dl') + ')"/><g clip-path="url(#' + u('clip') + ')">');
-    for (i = 0; i < 90; i++) {
-      var q = P(i * 4, 72);
-      add('<path d="M256 256L' + f(q[0]) + ' ' + f(q[1]) + '" stroke="' + (i % 2 ? '#000' : '#fff') + '" stroke-width="3.2" opacity="' + (i % 2 ? .1 : .07) + '"/>');
-    }
-    add('</g><circle cx="256" cy="256" r="70" fill="none" stroke="#04241c" stroke-width="1.5"/>');
-    for (i = 0; i < 60; i++) {
-      var m1 = P(i * 6, 66), m2 = P(i * 6, 68.5);
-      add('<path d="M' + f(m1[0]) + ' ' + f(m1[1]) + 'L' + f(m2[0]) + ' ' + f(m2[1]) + '" stroke="#f3e3b0" stroke-width="' + (i % 5 ? .7 : 1.2) + '" opacity=".85"/>');
-    }
-    for (i = 0; i < 12; i++) {
-      if (i === 3) continue;
-      if (i === 0) {
-        [-4.2, 4.2].forEach(function (dx) {
-          add('<rect x="' + f(256 + dx - 2.6) + '" y="193" width="5.2" height="15" rx="1.3" fill="#fff7d1" stroke="url(#' + u('gA') + ')" stroke-width="1.6"/>');
-        });
-      } else {
-        add('<rect transform="rotate(' + i * 30 + ' 256 256)" x="252.8" y="194" width="6.4" height="15" rx="1.5" fill="#fff7d1" stroke="url(#' + u('gA') + ')" stroke-width="1.7"/>');
-      }
-    }
-
-    // дата, корона, надписи
-    var F = 'font-family="Georgia,\'Times New Roman\',serif"';
-    add('<rect x="293" y="245" width="27" height="22" rx="2.5" fill="url(#' + u('gA') + ')" stroke="#6b4506"/><rect x="295.2" y="247.2" width="22.6" height="17.6" rx="1.5" fill="#fdfcf2"/>');
-    add('<text data-date x="306.5" y="260.2" ' + F + ' font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1b1b1b">' + o.date + '</text>');
-    add('<path d="M246 229L245 218L250.5 223L256 215L261.5 223L267 218L266 229Z" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width=".8" stroke-linejoin="round"/>');
-    add('<circle cx="245" cy="217" r="1.6" fill="#fff3b0"/><circle cx="256" cy="214" r="1.6" fill="#fff3b0"/><circle cx="267" cy="217" r="1.6" fill="#fff3b0"/>');
-    add('<text x="256" y="277" ' + F + ' font-size="7.5" letter-spacing="1.6" text-anchor="middle" fill="#f6d365">' + o.brand + '</text>');
-    add('<text x="256" y="288" ' + F + ' font-size="5.2" letter-spacing="1.2" text-anchor="middle" fill="#f3e3b0" opacity=".9">' + o.sub + '</text>');
-
-    // стрелки (тень + сама стрелка), угол ставится через setTime
-    var H = 'M-6 6L-7 -16L0 -46L7 -16L6 6Z', Hi = 'M-3 0L-3.5 -16L0 -38L3.5 -16L3 0Z';
-    var M = 'M-4.5 6L-5 -30L0 -64L5 -30L4.5 6Z', Mi = 'M-2 0L-2.2 -30L0 -56L2.2 -30L2 0Z';
-    var hand = function (k, d, di) {
-      add('<g data-hand="' + k + '" data-off="3" opacity=".28"><path d="' + d + '" fill="#000"/></g>');
-      add('<g data-hand="' + k + '" data-off="0"><path d="' + d + '" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-linejoin="round"/><path d="' + di + '" fill="#fff7d1"/></g>');
-    };
-    hand('h', H, Hi);
-    hand('m', M, Mi);
-    add('<g data-hand="s" data-off="1.5" opacity=".25"><path d="M0 20V-66" stroke="#000" stroke-width="1.6"/></g>');
-    add('<g data-hand="s" data-off="0"><path d="M0 20V-66" stroke="#f6d365" stroke-width="1.6" stroke-linecap="round"/><circle cy="14" r="3.6" fill="#f6d365"/><circle cy="-46" r="3" fill="' + o.dial[1] + '" stroke="#f6d365" stroke-width="1.3"/></g>');
-    add('<circle cx="256" cy="256" r="6.5" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.3"/><circle cx="256" cy="256" r="2.4" fill="#0b4a3a"/>');
-
-    // блики стекла и корпуса
-    add('<g clip-path="url(#' + u('clip') + ')"><path d="M176 160H262L176 300Z" fill="#fff" opacity=".08"/><ellipse cx="222" cy="214" rx="42" ry="20" transform="rotate(-38 222 214)" fill="#fff" opacity=".11"/></g>');
-    var h1 = P(200, 101.5), h2 = P(255, 101.5), s1 = P(15, 101.5), s2 = P(75, 101.5);
-    add('<path d="M' + f(h1[0]) + ' ' + f(h1[1]) + 'A101.5 101.5 0 0 1 ' + f(h2[0]) + ' ' + f(h2[1]) + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/>');
-    add('<path d="M' + f(s1[0]) + ' ' + f(s1[1]) + 'A101.5 101.5 0 0 1 ' + f(s2[0]) + ' ' + f(s2[1]) + '" fill="none" stroke="#5a3904" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>');
-
-    // бриллиант на безеле
-    add('<circle cx="256" cy="168" r="10.5" fill="url(#' + u('gA') + ')" stroke="#6b4506" stroke-width="1.4"/>');
-    add('<g transform="translate(256 168) scale(.9)"><path d="M-6.5 -5H6.5L9 -1L0 9L-9 -1Z" fill="#eafcff" stroke="#6b4506" stroke-width=".9" stroke-linejoin="round"/><path d="M-9 -1H9M-3.5 -5L-4 -1L0 9M3.5 -5L4 -1L0 9" fill="none" stroke="#6ec3e6" stroke-width=".8"/><path d="M-6.5 -5H-3.5L-4 -1H-9Z" fill="#fff"/></g>');
-
-    // искры
-    [[190, 186, 15, .95], [92, 100, 15, .85], [425, 148, 11, .8], [84, 408, 11, .7], [432, 418, 17, .85], [112, 262, 8, .7], [408, 330, 8, .7], [350, 90, 8, .6]].forEach(function (p) {
-      add('<use href="#' + u('sp') + '" xlink:href="#' + u('sp') + '" transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[2] + ')" fill="#fff" opacity="' + p[3] + '"/>');
-    });
-    add('</svg>');
-
-    var svg = s.join('');
-    return svg.replace('</svg>', '</svg>').replace(/
-
-
-\n
-
-
-
-
-
-
-
-
-
 <script>
 /*
   WatchNFT: генератор NFT-модели часов в стиле подарков Telegram.
@@ -4756,12 +5124,12 @@ const saccade = {
         try {
           if (!cacheCanvas) {
             cacheCanvas = document.createElement('canvas');
-            cacheCanvas.width = 512;
-            cacheCanvas.height = 512;
+            cacheCanvas.width = 256;
+            cacheCanvas.height = 256;
           }
           var c = cacheCanvas.getContext('2d');
-          c.clearRect(0, 0, 512, 512);
-          c.drawImage(img, 0, 0, 512, 512);
+          c.clearRect(0, 0, 256, 256);
+          c.drawImage(img, 0, 0, 256, 256);
           cacheReady = true;
           if (url && url.indexOf('blob:') === 0) URL.revokeObjectURL(url);
           resolve(true);
@@ -4799,7 +5167,7 @@ const saccade = {
       : cycle < 3.5 ? 1.1
       : (1.1 - 0.48 * ((cycle - 3.5) / 1.5));
     var spinSec = (cycle > 1.2 && cycle < 3.5) ? (cycle - 1.2) * 25 : 0;
-    if (t - lastBakeT > 0.08) { lastBakeT = t; requestBake(spinSec); }
+    if (t - lastBakeT > 0.55) { lastBakeT = t; requestBake(spinSec); }
     else if (!cacheReady) requestBake(spinSec);
 
     ctx.save();
@@ -6060,8 +6428,9 @@ function mountNexGift(canvas, giftId, options = {}) {
   const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
   if (!ctx) throw new Error('Canvas 2D context is unavailable');
 
-  let raf = 0, stopped = false, start = 0, width = 0, height = 0;
-  const maxRatio = options.pixelRatio || 2.5;
+  let raf = 0, stopped = false, start = 0, lastDraw = 0, width = 0, height = 0, inView = true;
+  const maxRatio = Math.min(options.pixelRatio || 1.5, 1.75);
+  const frameInterval = 1000 / (options.fps || 30);
   const reduce = options.reducedMotion ?? (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const originalStyle = { display: canvas.style.display, width: canvas.style.width, height: canvas.style.height };
   canvas.style.display = canvas.style.display || 'block';
@@ -6078,9 +6447,20 @@ function mountNexGift(canvas, giftId, options = {}) {
     width = cssW; height = cssH;
   }
 
+  function schedule() {
+    if (stopped || reduce || raf || !inView || document.hidden) return;
+    raf = requestAnimationFrame(frame);
+  }
+
   function frame(now) {
-    if (stopped) return;
+    raf = 0;
+    if (stopped || !inView || document.hidden) return;
     if (!start) start = now;
+    if (lastDraw && (now - lastDraw) < frameInterval && !reduce) {
+      schedule();
+      return;
+    }
+    lastDraw = now;
     const t = reduce ? 1.1 : (now - start) / 1000;
     const dpr = canvas.width / Math.max(1, width);
     const scale = Math.min(width, height) / W;
@@ -6089,34 +6469,48 @@ function mountNexGift(canvas, giftId, options = {}) {
     ctx.save();
     ctx.translate(width / 2, height / 2);
     ctx.scale(scale, scale);
-    // soft ambient illumination behind the object
     drawAura(ctx, t, rarity.aura);
     drawFloor(ctx, rarity.aura);
-    // slight hovering and breathing; object stays optically centered
     ctx.save();
     ctx.translate(0, 1.7 * wave(t, .9));
     drawObject(ctx, t);
     ctx.restore();
-    drawSparkles(ctx, t, giftId === 'broken_crown' || giftId === 'cursed_vhs' ? 9 : 6, rarity.sparkle);
+    drawSparkles(ctx, t, giftId === 'broken_crown' || giftId === 'cursed_vhs' ? 7 : 5, rarity.sparkle);
     ctx.restore();
-    if (!reduce) raf = requestAnimationFrame(frame);
+    if (!reduce) schedule();
   }
 
   resize();
+  const onResize = () => { resize(); if (reduce) frame(performance.now()); };
+  const onVis = () => { if (!document.hidden && inView) schedule(); };
+  document.addEventListener('visibilitychange', onVis);
+
   let observer;
   if (typeof ResizeObserver !== 'undefined') {
-    observer = new ResizeObserver(() => { resize(); if (reduce) frame(performance.now()); });
+    observer = new ResizeObserver(onResize);
     observer.observe(canvas);
   } else {
-    window.addEventListener('resize', () => { resize(); if (reduce) frame(performance.now()); }, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+  }
+
+  let io;
+  if (typeof IntersectionObserver !== 'undefined' && !reduce) {
+    io = new IntersectionObserver((entries) => {
+      inView = entries.some(e => e.isIntersecting);
+      if (inView) schedule();
+    }, { rootMargin: '60px' });
+    io.observe(canvas);
   }
   frame(performance.now());
 
   return function unmountNexGift() {
     stopped = true;
     if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    document.removeEventListener('visibilitychange', onVis);
+    if (io) io.disconnect();
     if (observer) observer.disconnect();
-    else window.removeEventListener('resize', resize);
+    else window.removeEventListener('resize', onResize);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     canvas.style.display = originalStyle.display;
     canvas.style.width = originalStyle.width;
@@ -6143,11 +6537,11 @@ window.NexGiftCanvas = { NEX_GIFTS, mountNexGift, mountNexGiftGallery };
 const $=id=>document.getElementById(id);
 
 const NEX_APP_SETTINGS_KEY='nex_app_settings_v1';
-const NEX_APP_DEFAULTS={theme:'dark',fontSize:'normal',wallpaper:'classic',mediaPreview:true,enterToSend:true};
+const NEX_APP_DEFAULTS={theme:'dark',fontSize:'normal',wallpaper:'classic',glass:'balanced',soft3d:true,mediaPreview:true,enterToSend:true};
 let nexAppSettings={...NEX_APP_DEFAULTS};
 function loadNexAppSettings(){try{const saved=JSON.parse(localStorage.getItem(NEX_APP_SETTINGS_KEY)||'{}');nexAppSettings={...NEX_APP_DEFAULTS,...(saved&&typeof saved==='object'?saved:{})}}catch(e){nexAppSettings={...NEX_APP_DEFAULTS}}applyNexAppSettings()}
 function saveNexAppSettings(){try{localStorage.setItem(NEX_APP_SETTINGS_KEY,JSON.stringify(nexAppSettings))}catch(e){}applyNexAppSettings()}
-function applyNexAppSettings(){document.body.dataset.nexTheme=nexAppSettings.theme==='light'?'light':'dark';document.body.dataset.nexFont=['small','normal','large'].includes(nexAppSettings.fontSize)?nexAppSettings.fontSize:'normal';document.body.dataset.nexWallpaper=['ocean','plum','mint'].includes(nexAppSettings.wallpaper)?nexAppSettings.wallpaper:'classic'}
+function applyNexAppSettings(){const light=nexAppSettings.theme==='light';document.body.dataset.nexTheme=light?'light':'dark';document.body.dataset.nexFont=['small','normal','large'].includes(nexAppSettings.fontSize)?nexAppSettings.fontSize:'normal';document.body.dataset.nexWallpaper=['ocean','plum','mint'].includes(nexAppSettings.wallpaper)?nexAppSettings.wallpaper:'classic';document.body.dataset.nexGlass=['air','balanced','dense'].includes(nexAppSettings.glass)?nexAppSettings.glass:'balanced';document.body.dataset.nex3d=nexAppSettings.soft3d===false?'off':'on';const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',light?'#f0f5fb':'#0e1621')}
 loadNexAppSettings();
 function setNexSetting(key,value){nexAppSettings[key]=value;saveNexAppSettings();if(key==='mediaPreview'&&cur())renderMsgs();if(key==='enterToSend')toast(value?'Enter отправляет сообщение':'Enter добавляет новую строку');}
 function openPhotoFromElement(img){if(!img||!img.src)return;const viewer=$('photoViewer'),target=$('photoViewerImg');if(!viewer||!target)return;target.src=img.currentSrc||img.src;target.alt=img.alt||'Фотография';viewer.hidden=false;document.body.style.overflow='hidden'}
@@ -6159,6 +6553,8 @@ function openAppearanceSettings(){
  <div class="nex-setting-group"><div class="nex-setting-label">Тема приложения</div><div class="nex-setting-grid">${nexSettingsOption(ic('moon','sm')+' Тёмная',nexAppSettings.theme==='dark',"setNexSetting('theme','dark');openAppearanceSettings()")}${nexSettingsOption(ic('sun','sm')+' Светлая',nexAppSettings.theme==='light',"setNexSetting('theme','light');openAppearanceSettings()")}</div></div>
  <div class="nex-setting-group"><div class="nex-setting-label">Размер текста</div><div class="nex-setting-grid">${nexSettingsOption('Маленький',nexAppSettings.fontSize==='small',"setNexSetting('fontSize','small');openAppearanceSettings()")}${nexSettingsOption('Обычный',nexAppSettings.fontSize==='normal',"setNexSetting('fontSize','normal');openAppearanceSettings()")}${nexSettingsOption('Крупный',nexAppSettings.fontSize==='large',"setNexSetting('fontSize','large');openAppearanceSettings()")}</div></div>
  <div class="nex-setting-group"><div class="nex-setting-label">Фон переписки</div><div class="nex-setting-grid">${nexSettingsOption('Классический',nexAppSettings.wallpaper==='classic',"setNexSetting('wallpaper','classic');openAppearanceSettings()")}${nexSettingsOption('Океан',nexAppSettings.wallpaper==='ocean',"setNexSetting('wallpaper','ocean');openAppearanceSettings()")}${nexSettingsOption('Аметист',nexAppSettings.wallpaper==='plum',"setNexSetting('wallpaper','plum');openAppearanceSettings()")}${nexSettingsOption('Нефрит',nexAppSettings.wallpaper==='mint',"setNexSetting('wallpaper','mint');openAppearanceSettings()")}</div></div>
+ <div class="nex-setting-group"><div class="nex-setting-label">Прозрачность стекла</div><div class="nex-setting-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${nexSettingsOption('Воздушная',nexAppSettings.glass==='air',"setNexSetting('glass','air');openAppearanceSettings()")}${nexSettingsOption('Баланс',nexAppSettings.glass!=='air'&&nexAppSettings.glass!=='dense',"setNexSetting('glass','balanced');openAppearanceSettings()")}${nexSettingsOption('Плотная',nexAppSettings.glass==='dense',"setNexSetting('glass','dense');openAppearanceSettings()")}</div></div>
+ <div class="nex-setting-row"><div><b>Мягкий 3D-объём</b><small>Объёмные пузыри, тени и 3D-наклон карточек подарков</small></div><span class="toggle ${nexAppSettings.soft3d!==false?'on':''}" onclick="setNexSetting('soft3d',!(nexAppSettings.soft3d!==false));openAppearanceSettings()"></span></div>
  <button class="act" onclick="closeSheet('act')">Готово</button>`;openSheet('act')
 }
 function openChatPreferences(){
@@ -7155,7 +7551,7 @@ async function uploadChatAttachment(file,kind='file'){
 function sendFile(el){const f=el.files&&el.files[0];el.value='';if(f)uploadChatAttachment(f,'file')}
 let isVoiceRecording=false,voiceRecorder=null,voiceStream=null,voiceChunks=[],voiceStartedAt=0,voiceTimer=null,voiceLimitTimer=null,voiceCancelled=false;
 let voicePressActive=false,voicePressPending=false,voicePressPointerId=null;
-function voiceTimeLabel(ms){const n=Math.max(0,Math.floor(ms/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function voiceRecordTimeLabel(ms){const n=Math.max(0,Math.floor(ms/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function updateVoiceUI(){const btn=$('sendb'),bar=$('voiceBar');if(isVoiceRecording){btn.classList.add('recording');btn.setAttribute('aria-label','Отпустите, чтобы отправить голосовое');btn.title='Отпустите, чтобы отправить';btn.innerHTML='<svg class="i"><use href="#i-mic"/></svg>';bar.hidden=false;$('inp').placeholder='Идёт запись голосового…'}else{btn.classList.remove('recording');const hasText=!!$('inp').value.trim();btn.setAttribute('aria-label',hasText?'Отправить сообщение':'Зажмите для записи голосового сообщения');btn.title=hasText?'Отправить сообщение':'Зажмите для записи';btn.innerHTML=`<svg class="i"><use href="#i-${hasText?'send':'mic'}"/></svg>`;bar.hidden=true;$('inp').placeholder='Сообщение';}if(typeof inpUp==='function')inpUp()}
 async function startVoiceRecording(){
  if(isVoiceRecording||voicePressPending||!voicePressActive)return;
@@ -7183,7 +7579,7 @@ async function startVoiceRecording(){
   voiceRecorder.start(500);
   // Если палец уже отпущен сразу после завершения запроса разрешения, не оставляем запись включённой.
   if(!voicePressActive){stopVoiceRecording(false);return}
-  voiceTimer=setInterval(()=>{$('voiceTime').textContent=voiceTimeLabel(Date.now()-voiceStartedAt)},250);
+  voiceTimer=setInterval(()=>{$('voiceTime').textContent=voiceRecordTimeLabel(Date.now()-voiceStartedAt)},250);
   voiceLimitTimer=setTimeout(()=>{if(isVoiceRecording){toast('Достигнут лимит 2 минуты');stopVoiceRecording(false)}},120000);
  }catch(e){if(voiceStream)voiceStream.getTracks().forEach(track=>track.stop());voiceStream=null;isVoiceRecording=false;updateVoiceUI();toast(e&&e.name==='NotAllowedError'?'Разрешите доступ к микрофону в настройках браузера':'Не удалось включить микрофон. Проверьте разрешение и HTTPS')}
  finally{voicePressPending=false}
@@ -8072,6 +8468,53 @@ window.addEventListener('beforeunload',()=>{try{saveMsgCache()}catch(e){}});
   applyUser(me);
   start(!!me.guest);
  }catch(e){setToken('');console.log('session expired')}
+})();
+</script>
+
+<script id="nex-soft3d-fx">
+(function () {
+  if (typeof window === 'undefined') return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePtr = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (reduced || !finePtr) return;
+
+  let activeCard = null, cachedRect = null, pendingX = 0, pendingY = 0, rafId = 0;
+
+  function applyTilt() {
+    rafId = 0;
+    if (!activeCard || !cachedRect || !cachedRect.width || !cachedRect.height) return;
+    const px = (pendingX - cachedRect.left) / cachedRect.width - 0.5;
+    const py = (pendingY - cachedRect.top) / cachedRect.height - 0.5;
+    const rx = (-py * 9).toFixed(2);
+    const ry = (px * 9).toFixed(2);
+    activeCard.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (!document.body || document.body.dataset.nex3d === 'off') return;
+    const card = e.target && e.target.closest ? e.target.closest('.gcard, .gt, .vbg, .frame-gcard') : null;
+    if (activeCard && activeCard !== card) {
+      activeCard.style.transform = '';
+      activeCard = null;
+      cachedRect = null;
+    }
+    if (!card) return;
+    if (activeCard !== card) {
+      activeCard = card;
+      cachedRect = card.getBoundingClientRect();
+    }
+    pendingX = e.clientX;
+    pendingY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(applyTilt);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', (e) => {
+    if (activeCard && (!e.relatedTarget || !activeCard.contains(e.relatedTarget))) {
+      activeCard.style.transform = '';
+      activeCard = null;
+      cachedRect = null;
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
