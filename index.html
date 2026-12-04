@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1621">
 <title>Nex</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=mAZW10tSn46Wn-Wb2aIsCHLxe3Kncb5AEHSsDRr0BdSc7N86ZM4AZ6QgzfbGAZFCzsNMAl7aoXAcKkWGFYM0pO1l7qXHC-d5U-_PImFQmR335kKDDDlOSZF13YxUDKLTJfHkKzgMa8Ozj4uvBPNRudJ7zKU8TWfCEMKkBXLyozh-hHJlHLmkxld1jbePVzI8Bd50CyGKR4JwXqyy0_Ep7z-6thpYe-hGTvcyIcaOUOU4RPfhre9g3Qq9HXcx1sOOUKPZCQCtcY6DnjpBi9qNp-FSPtyvZkEvO45w8CxRx3Cc7KDolJ-IwP5GhRlB-wypfstB9F91wlMBiIXcI1czBA" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=eKcx-EqouyU_1dk67ryNOt1I_OVx8daVmYn0ym2wOTvS7xZf7KUEs_44sACk0AV5w2AGyflEzsk-DiSHXGK8xMnkvtPpsfeO0jUYtfp0RZDybesNB1fEQBpyV1vFXFF5pXCONfVFBHfEZbi4uUlO33fGVk2gTz2oN8LajUoFOg98VT2rYNl3tf6_VgLwOUZ3v2Td6YHdI-NpOTdOeELfmeGzyBpT-hpdZ_q0drsErNM_rF8Tjy8iWVZnYfu4lIP6H3nBbZmsioRgcw3E4UlELNKXvUpqd6A0ssjI-eGyFpv8KSl_81mVs35JqeYx_mSCFFvgkj328rZoLjR7he0k3Q" charset="UTF-8"></script><style>
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
@@ -369,6 +369,8 @@ button:active,.di:active,.ci:active{transform:scale(.985)}
 .ph.has-wear,.uh.has-wear{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wear-c,#2aabee) 48%,#15202c),color-mix(in srgb,var(--wear-c,#2aabee) 14%,#0e141c) 78%)!important}
 .ph.has-wear::before,.uh.has-wear::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.42;background-image:radial-gradient(circle at 18% 28%,color-mix(in srgb,var(--wear-c,#2aabee) 55%,transparent) 0 2.5px,transparent 3px),radial-gradient(circle at 82% 42%,color-mix(in srgb,var(--wear-c,#2aabee) 32%,transparent) 0 2px,transparent 3px),repeating-linear-gradient(125deg,color-mix(in srgb,var(--wear-c,#2aabee) 12%,transparent) 0 10px,transparent 10px 22px);background-size:30px 30px,38px 38px,auto}
 .ph.has-wear>*,.uh.has-wear>*{position:relative;z-index:1}
+.ph.has-wear.wear-watch,.uh.has-wear.wear-watch{background:radial-gradient(ellipse 85% 75% at 50% 34%,#1c9a74 0%,#0d5b47 52%,#04231e 100%)!important}
+.ph.has-wear.wear-watch::before,.uh.has-wear.wear-watch::before{opacity:.46;background-image:radial-gradient(circle at 20% 30%,rgba(246,211,101,.55) 0 2px,transparent 3px),radial-gradient(circle at 80% 44%,rgba(50,235,170,.42) 0 2px,transparent 3px),repeating-linear-gradient(125deg,rgba(246,211,101,.11) 0 10px,transparent 10px 22px);background-size:32px 32px,40px 40px,auto}
 .avatar-wear-stage{display:contents}
 .profile-aliases{display:block;margin-top:4px;font-size:12.5px;color:var(--sub);line-height:1.35;max-width:280px}
 .profile-aliases b{color:var(--txt);font-weight:600}
@@ -1218,6 +1220,36 @@ body[data-nex-3d="off"] .gt {
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: scale(1); }
 }
+
+/* ---------- PERFORMANCE OPTIMIZATION (60 FPS SCROLL & LOW GPU) ---------- */
+:root { --glass-blur: 6px; }
+body[data-nex-glass="air"] { --glass-blur: 10px; }
+
+/* Skip layout/paint for offscreen chats and messages */
+.ci { content-visibility: auto; contain-intrinsic-size: auto 72px; }
+.row { content-visibility: auto; contain-intrinsic-size: auto 56px; }
+
+/* Remove expensive per-frame offscreen drop-shadow & excessive layer promotion */
+.gcard .ga, .vart, .gift-preview-art, .status-mark, .flask-card .flask-art { filter: none !important; }
+.ga svg, .vart svg, .a-fl, .a-idle { will-change: auto; }
+.gcard::after, .vbg::after { animation: none; display: none; }
+
+/* On touch/mobile GPUs disable heavy backdrop blur over scrolling chat */
+@media (pointer: coarse), (max-width: 760px) {
+  :root, body[data-nex-glass="air"] { --glass-blur: 0px; }
+  .ch, .ibox, .down, .pop, .emo, .toast, .acard, .chat-gate, .mutebar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .msgs {
+    background-image: var(--doodle);
+    background-size: 280px 280px;
+  }
+  .bub, .out .bub {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+}
+
 @keyframes nexBubPop {
   from { opacity: 0; transform: translateY(8px) scale(0.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -2938,7 +2970,7 @@ const Renderer = {
     if (figurineCache || figurineCacheFailed) return figurineCache;
     try {
       ensureTextures();
-      const size = 720; // sharper in shop without full 1024 cost
+      const size = 384; // optimized 2.5D cache size
       const c = document.createElement('canvas');
       c.width = size;
       c.height = size;
@@ -4837,8 +4869,8 @@ const saccade = {
     baking = true;
     try {
       ensureAssets();
-      const N = 16; // 16 prebaked frames — smooth enough, cheap to play back
-      const size = 480;
+      const N = 8; // 8 prebaked frames — smooth and fast
+      const size = 256;
       const cycle = 4.0;
       const frames = [];
       for (let i = 0; i < N; i++) {
@@ -5167,7 +5199,7 @@ const saccade = {
       : cycle < 3.5 ? 1.1
       : (1.1 - 0.48 * ((cycle - 3.5) / 1.5));
     var spinSec = (cycle > 1.2 && cycle < 3.5) ? (cycle - 1.2) * 25 : 0;
-    if (t - lastBakeT > 0.55) { lastBakeT = t; requestBake(spinSec); }
+    if (t - lastBakeT > 2.0) { lastBakeT = t; requestBake(spinSec); }
     else if (!cacheReady) requestBake(spinSec);
 
     ctx.save();
@@ -6429,8 +6461,8 @@ function mountNexGift(canvas, giftId, options = {}) {
   if (!ctx) throw new Error('Canvas 2D context is unavailable');
 
   let raf = 0, stopped = false, start = 0, lastDraw = 0, width = 0, height = 0, inView = true;
-  const maxRatio = Math.min(options.pixelRatio || 1.5, 1.75);
-  const frameInterval = 1000 / (options.fps || 30);
+  const maxRatio = Math.min(options.pixelRatio || 1.25, 1.35);
+  const frameInterval = 1000 / (options.fps || 24);
   const reduce = options.reducedMotion ?? (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const originalStyle = { display: canvas.style.display, width: canvas.style.width, height: canvas.style.height };
   canvas.style.display = canvas.style.display || 'block';
@@ -7166,7 +7198,7 @@ function reactionHtml(message){const list=Array.isArray(message.reactions)?messa
 function replyHtml(m){return m.replyPreview?`<div class="reply-in-bubble" onclick="event.stopPropagation();jumpToMsg('${m.replyTo||''}')"><b>${m.replyFrom===S.me.id?'Вы':'Ответ'}</b>${esc(m.replyPreview)}</div>`:''}
 function messageReceipt(m){if(m.from!=='out')return '';if(m.readAt)return `<span class="checks read">${ic('check','sm')}${ic('check','sm')}</span>`;if(m.deliveredAt)return `<span class="checks">${ic('check','sm')}${ic('check','sm')}</span>`;return `<span class="checks">${ic('check','sm')}</span>`}
 
-function head(){const c=cur();if(!c)return;const peer=S.users[c.uid]||{};c.on=!!peer.online;$('hav').outerHTML=av(c,42,c.on&&c.t==='dm').replace('class="av','id="hav" class="av');
+function head(){const c=cur();if(!c)return;const peer=S.users[c.uid]||{};c.on=!!peer.online;const nextAv=av(c,42,c.on&&c.t==='dm').replace('class="av','id="hav" class="av');const havEl=$('hav');if(havEl&&havEl.dataset.avSig!==nextAv){havEl.outerHTML=nextAv;const nh=$('hav');if(nh)nh.dataset.avSig=nextAv}
  $('hname').innerHTML=`${esc(c.name)}${verifiedBadge(peer.verified)}`;const st=$('hst');st.className='';
  st.textContent=c.kind==='saved'?'ваши заметки и пересланное':c.kind==='svc'?'служебные уведомления':c.t==='dm'?(S.typing&&S.typing[c.uid]?'печатает…':lastSeenLabel(peer)):c.t==='group'?`${Number(c.members)||0} участников · ${c.isPublic?'публичная':'приватная'} группа`:c.members.toLocaleString('ru')+' подписчиков';
  if(peer.online||S.typing&&S.typing[c.uid])st.classList.add('t');if(peer.activityHidden)st.classList.add('hst-hidden');
@@ -7384,10 +7416,10 @@ function startSync(){
   if(cur()){head();renderMsgs()}
   loadChatRequests();
   clearInterval(requestT);requestT=setInterval(()=>loadChatRequests(),15000);
-  clearInterval(syncT);syncT=setInterval(()=>sync(),document.hidden?15000:3000);
+  clearInterval(syncT);const _syncLoop=()=>{if(!syncT)return;if(!document.hidden)sync();syncT=setTimeout(_syncLoop,document.hidden?15000:3500)};syncT=setTimeout(_syncLoop,3500);
   clearInterval(groupT);loadGroups().then(()=>sync()).catch(()=>{});groupT=setInterval(loadGroups,30000);
 }
-function stopSync(){clearInterval(syncT);clearInterval(heartbeatT);clearInterval(requestT);clearInterval(groupT);syncT=null;heartbeatT=null;requestT=null;groupT=null;stopTyping();saveMsgCache();S.chats=[];S.seq=0;S.users={};S.typing={};S.pins={};S.nums=[];S.mine=[];S.groups=[];S.groupOwnedCount=0;S.groupSearchResults=[];S.gt=null;S.requests={};S.requestInbox=[];S.requestsReady=false;S.chatPolicies={};}
+function stopSync(){clearTimeout(syncT);clearInterval(heartbeatT);clearInterval(requestT);clearInterval(groupT);syncT=null;heartbeatT=null;requestT=null;groupT=null;stopTyping();saveMsgCache();S.chats=[];S.seq=0;S.users={};S.typing={};S.pins={};S.nums=[];S.mine=[];S.groups=[];S.groupOwnedCount=0;S.groupSearchResults=[];S.gt=null;S.requests={};S.requestInbox=[];S.requestsReady=false;S.chatPolicies={};}
 let typingTimer=null,lastTypingSignal=0,readSignalAt={};
 function heartbeat(){if(!getToken()||document.hidden)return;api('/presence/heartbeat',{method:'POST',body:'{}'}).catch(()=>{})}
 function markChatRead(c){if(!c||!c.uid||c.kind||c.t!=='dm'||c.uid===S.me.id||!getToken())return;const now=Date.now();if(now-(readSignalAt[c.uid]||0)<1200)return;readSignalAt[c.uid]=now;api('/chats/read',{method:'POST',body:JSON.stringify({to:c.uid})}).then(r=>{if(r.changed&&cur()&&cur().uid===c.uid)sync()}).catch(()=>{})}
@@ -7411,12 +7443,14 @@ function applyMsg(m,seen){const me=S.me.id,isGroup=!!m.groupId,uid=isGroup?'grou
 async function sync(){if(syncing||!getToken())return;syncing=true;
  try{const peers=[...new Set(S.chats.filter(c=>c.uid&&c.uid!==S.me.id&&c.kind===''&&c.t==='dm').map(c=>c.uid))].slice(0,40);const r=await api('/sync?since='+S.seq+'&peers='+encodeURIComponent(peers.join(',')));let avCh=false,peerCh=false;
   for(const id in (r.users||{})){const o=S.users[id],n=r.users[id];if(o&&(o.avatar_url||'')!==(n.avatar_url||''))avCh=true;if(!o||!!o.online!==!!n.online||o.lastSeenAt!==n.lastSeenAt||!!o.verified!==!!n.verified||o.activityHidden!==n.activityHidden)peerCh=true}
+  const prevTyping=JSON.stringify(S.typing||{});const prevPins=JSON.stringify(S.pins||{});
   Object.assign(S.users,r.users||{});S.typing=r.typing||{};S.pins=r.pins||{};S.chatPolicies=Object.assign(S.chatPolicies,r.chatPolicies||{});
+  const headCh=avCh||peerCh||JSON.stringify(S.typing)!==prevTyping||JSON.stringify(S.pins)!==prevPins;
   S.chats.forEach(c=>{const p=S.users[c.uid];if(p&&c.kind===''){c.name=p.name;c.uname=p.username;c.on=!!p.online}});
   const seen=seenMap();r.msgs.forEach(m=>applyMsg(m,seen));
   S.seq=Math.max(S.seq,r.seq||0);
-  if(r.msgs.length){renderList();if(cur()){head();renderMsgs()}saveMsgCache()}
-  else{if(avCh||peerCh){renderList();if(cur())head()}else if(cur())head();scheduleSaveMsgCache()}
+  if(r.msgs.length){renderList();if(cur()){head();renderMsgs()}scheduleSaveMsgCache()}
+  else if(headCh){if(avCh||peerCh)renderList();if(cur())head()}
  }catch(e){if(e.status===401||e.message==='blocked'||e.message==='guest_expired'||e.message==='invalid_token'){logout();toast(errMsg(e))}}
  finally{syncing=false}}
 
@@ -7838,7 +7872,7 @@ function openGiftCollection(gifts,title){const list=(gifts||[]).filter(g=>GIFTS[
  window.openGiftCollectionRender=draw;draw();openSheet('act')}
 function drawUser(){const u=S.card,me=u.id===S.me.id,nums=u.numbers||[],gs=u.gifts||[],ratingCount=Number(u.ratingCount)||0,ratingAverage=Number(u.ratingAverage)||0;
  const _worn=u.wornGift||null,_wa=wearThemeAttrs(_worn);
- $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}${_worn?' has-wear':''}" style="${_wa.style}"><div class="pin-orbit-wrap sm">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},96)}${giftOrbitHtml(u.pinnedGifts||[])}</div>
+ $('s-user').innerHTML=`<div class="uh profile-theme-${u.profileTheme||'blue'}${_worn?' has-wear'+_wa.cls:''}" style="${_wa.style}"><div class="pin-orbit-wrap sm">${av({name:u.name,col:u.id.charCodeAt(0)%7,avatar:u.avatar_url,profileFrame:u.profileFrame},96)}${giftOrbitHtml(u.pinnedGifts||[])}</div>
  <div class="profile-title-row"><div class="profile-title-main"><h3>${esc(u.name)}${wornBadgeHtml(u.wornGift)}${verifiedBadge(u.verified,true)}</h3><small>@${esc(u.username)}</small>${(u.aliases&&u.aliases.length)?`<span class="profile-aliases">а также ${u.aliases.map(a=>'@'+esc(a)).join(', ')}</span>`:''}<button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(u.level)||1)},${Math.max(0,Number(u.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(u.level)||1)} ›</button></div>${!me&&!S.guest?`<button class="ib profile-more" onclick="toggleUserMenu()" aria-label="Дополнительно">${ic('more')}</button>`:''}</div>
  ${u.verified?'<small class="verified-note">Этот аккаунт подтверждён Nex</small>':''}<small>в Nex с ${new Date(u.createdAt).toLocaleDateString('ru',{month:'long',year:'numeric'})}</small>${u.statusText?`<div class="status-note">${statusMark(u.statusEmoji)}<span>${esc(u.statusText)}</span></div>`:''}
  ${!me&&!S.guest?`<div class="profile-menu" id="userProfileMenu" hidden><button class="profile-menu-item" onclick="openProfileRating()">${ic('star')}Оценить профиль</button><button class="profile-menu-item" onclick="openProfileComplaint()" style="color:var(--err)">${ic('warn')}Пожаловаться</button></div>`:''}</div>
@@ -8336,6 +8370,7 @@ function wornBadgeHtml(worn){
 }
 function wearThemeAttrs(worn){
   if(!worn||!worn.k||!GIFTS[worn.k]) return {cls:'', style:''};
+  if(worn.k==='watch') return {cls:' profile-wear-active wear-watch', style:'--wear-c:#22b58a'};
   const g=GIFTS[worn.k];
   const col=(RAR[g.r]&&RAR[g.r][1])||'#2aabee';
   return {cls:' profile-wear-active', style:'--wear-c:'+col};
@@ -8396,7 +8431,7 @@ async function saveProfile(){
 }
 function renderProfile(){S.page='p';const m=S.me;
  $('profile').innerHTML=`<div class="pbar"><button class="ib" onclick="closeProfile()" aria-label="Назад">${ic('back')}</button><h2>Профиль</h2></div>
- <div class="ph profile-theme-${m.profileTheme||'blue'}${resolveWornGift()?' has-wear':''}" style="${wearThemeAttrs(resolveWornGift()).style}"><div class="pin-orbit-wrap"><div class="av-edit${S.avBusy?' busy':''}" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}</div><button type="button" class="av-cam" onclick="event.stopPropagation();pickAvatar()" aria-label="Изменить фото">${ic('camera')}</button>${giftOrbitHtml(resolvePinnedGifts())}</div><h1>${esc(m.name)}${wornBadgeHtml(resolveWornGift())}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)} · ${S.guest?'Гость':'в сети'}</small>${(m.aliases&&m.aliases.length)?`<span class="profile-aliases">а также ${m.aliases.map(a=>'@'+esc(a)).join(', ')}</span>`:''}<button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
+ <div class="ph profile-theme-${m.profileTheme||'blue'}${resolveWornGift()?' has-wear'+wearThemeAttrs(resolveWornGift()).cls:''}" style="${wearThemeAttrs(resolveWornGift()).style}"><div class="pin-orbit-wrap"><div class="av-edit${S.avBusy?' busy':''}" onclick="pickAvatar()" role="button" aria-label="Изменить фото">${av({name:m.name,avatar:m.avatar,col:5,profileFrame:m.profileFrame},96)}</div><button type="button" class="av-cam" onclick="event.stopPropagation();pickAvatar()" aria-label="Изменить фото">${ic('camera')}</button>${giftOrbitHtml(resolvePinnedGifts())}</div><h1>${esc(m.name)}${wornBadgeHtml(resolveWornGift())}${verifiedBadge(m.verified,true)}</h1>${m.verified?'<small style="color:#8ac8ff">Этот аккаунт подтверждён Nex</small>':''}<small>@${esc(m.user)} · ${S.guest?'Гость':'в сети'}</small>${(m.aliases&&m.aliases.length)?`<span class="profile-aliases">а также ${m.aliases.map(a=>'@'+esc(a)).join(', ')}</span>`:''}<button type="button" class="profile-level" onclick="openLevelProgress(${Math.max(1,Number(m.level)||1)},${Math.max(0,Number(m.spentNC)||0)})" aria-label="Посмотреть прогресс уровня">Уровень ${Math.max(1,Number(m.level)||1)} ›</button>${m.statusText?`<div class="status-note">${statusMark(m.statusEmoji)}<span>${esc(m.statusText)}</span></div>`:''}</div>
  <div class="card"><h4>Аккаунт</h4>
   <div class="ln">${ic('user')}<div style="flex:1"><b>Имя</b><input class="field" id="edName" value="${esc(m.name)}" maxlength="32" style="margin-top:6px;padding:10px 12px"></div></div>
   <div class="ln">${ic('at')}<div style="flex:1"><b>Имя пользователя</b><input class="field" id="edUser" value="${esc(m.user)}" maxlength="24" style="margin-top:6px;padding:10px 12px" placeholder="username"><small style="display:block;margin-top:4px">@username · только латиница, цифры и _</small></div></div>
